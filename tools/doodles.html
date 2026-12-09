@@ -1,0 +1,215 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:transparent;display:flex;flex-wrap:wrap;gap:20px;padding:10px;width:1900px}
+svg.d{width:400px;height:400px;display:block}
+svg.s{width:400px;height:300px;display:block}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><clipPath id="lc"><circle cx="100" cy="80" r="53"/></clipPath>
+  <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="w"/>
+    <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 0 0 0 2.5" result="m"/>
+    <feComposite in="d" in2="m" operator="in"/>
+  </filter>
+</svg>
+<script>
+const INK = '#8c0c16';
+const G = (inner, extra = '') => `<g filter="url(#rough)" stroke="${INK}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${inner}</g>${extra}`;
+const shine = (x, y, rx = 9, ry = 5, rot = -35, op = .85) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${op}" transform="rotate(${rot} ${x} ${y})"/>`;
+const SPRK = ['#ff6fa5', '#ffd23f', '#4fc3f7', '#7ed957', '#b388ff', '#ff9f43', '#fff'];
+function sprinkles(cx, cy, rx, ry, n, seed, hole = 0) {
+  let s = seed, out = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < n; i++) {
+    let a = rnd() * Math.PI * 2, r = Math.sqrt(rnd());
+    if (hole && r < hole) r = hole + rnd() * (1 - hole) * .9;
+    const x = cx + Math.cos(a) * rx * r * .82, y = cy + Math.sin(a) * ry * r * .82;
+    out += `<rect x="${x - 6}" y="${y - 2.5}" width="12" height="5" rx="2.5" fill="${SPRK[i % SPRK.length]}" stroke="none" transform="rotate(${rnd() * 180} ${x} ${y})"/>`;
+  }
+  return out;
+}
+function wavyRing(cx, cy, R, amp, waves, rot = 0) {
+  let d = '';
+  for (let i = 0; i <= 96; i++) {
+    const a = i / 96 * Math.PI * 2;
+    const r = R + amp * Math.sin(a * waves + rot) + amp * .5 * Math.sin(a * (waves + 2) * 1.0);
+    d += (i ? 'L' : 'M') + (cx + Math.cos(a) * r).toFixed(1) + ' ' + (cy + Math.sin(a) * r).toFixed(1);
+  }
+  return d + 'Z';
+}
+const circ = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+
+// scoop shape for a 200x150 box: dome + drippy skirt, sits on y=118
+function scoop(fill, extra = '', dot = '') {
+  return G(`<path d="M34 104 C 30 40, 170 40, 166 104 C 160 116, 150 108, 142 116 C 134 126, 122 110, 112 118 C 102 128, 92 112, 82 118 C 72 126, 62 110, 54 116 C 46 122, 36 116, 34 104 Z" fill="${fill}"/>${extra}`, shine(66, 64, 13, 7, -35) + dot);
+}
+const chips = (pts, col = '#4a2a1d') => pts.map(([x, y, r]) => `<path d="M${x} ${y} l7 -3 l3 7 l-8 2Z" fill="${col}" stroke="none" transform="rotate(${r} ${x} ${y})"/>`).join('');
+
+const D = {};
+// ---------- stickers (200x200) ----------
+D.cone = G(`
+  <path d="M66 112 L100 190 L134 112 Z" fill="#f2b866"/>
+  <path d="M74 128 L112 168 M86 118 L124 152 M126 128 L88 168 M114 118 L76 152" fill="none" stroke-width="3.5"/>
+  <path d="M52 112 C 46 66, 154 66, 148 112 C 140 122, 130 112, 120 120 C 110 128, 100 114, 90 120 C 80 128, 70 114, 60 120 C 54 122, 52 118, 52 112 Z" fill="#f79bb5"/>
+  <path d="M62 74 C 58 30, 142 30, 138 74 C 130 82, 120 74, 110 80 C 100 86, 92 76, 84 80 C 74 86, 66 80, 62 74 Z" fill="#a8e6cf"/>
+  <path d="M100 30 c 0 -8 4 -14 10 -18" fill="none" stroke-width="4"/>
+  <circle cx="100" cy="30" r="11" fill="#e23c5c"/>`,
+  chips([[82, 54, 10], [108, 48, -20], [118, 62, 30], [92, 66, 60]]) + sprinkles(100, 92, 40, 12, 9, 7) + shine(70, 88, 10, 5) + shine(76, 50, 8, 4) + shine(96, 26, 4, 2.5));
+
+D.softserve = G(`
+  <path d="M70 118 L100 192 L130 118 Z" fill="#f2b866"/>
+  <path d="M78 132 L112 170 M126 132 L88 170 M90 122 L120 154 M110 122 L80 154" fill="none" stroke-width="3.5"/>
+  <path d="M56 120 C 44 100, 70 88, 100 90 C 130 88, 156 100, 144 120 Z" fill="#fff3d6"/>
+  <path d="M66 94 C 58 74, 80 64, 100 66 C 120 64, 142 74, 134 94 Z" fill="#fff3d6"/>
+  <path d="M78 68 C 74 50, 90 42, 100 42 C 112 42, 126 50, 122 68 Z" fill="#fff3d6"/>
+  <path d="M100 42 C 96 30, 104 22, 112 18" fill="#fff3d6"/>`,
+  sprinkles(100, 100, 40, 22, 10, 3) + shine(76, 106, 10, 4, -10) + shine(84, 80, 8, 4, -10));
+
+D.gumdropGreen = gumdrop('#7ed957', 11);
+D.gumdropOrange = gumdrop('#ffa94d', 5);
+D.gumdropPurple = gumdrop('#c39bff', 2);
+function gumdrop(fill, seed) {
+  let s = seed, dots = '';
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  for (let i = 0; i < 26; i++) { const x = 62 + rnd() * 76, y = 70 + rnd() * 92; if (Math.abs(x - 100) < 38 - (170 - y) * .12 || y > 90) dots += `<circle cx="${x}" cy="${y}" r="${2 + rnd() * 2.2}" fill="#fff" opacity=".85"/>`; }
+  return G(`<path d="M48 158 C 46 96, 70 52, 100 52 C 130 52, 154 96, 152 158 C 152 176, 48 176, 48 158 Z" fill="${fill}"/>`, dots + shine(76, 84, 14, 7, -60));
+}
+
+D.bearRed = bear('#ff5f6d', '#ffb3ba');
+D.bearYellow = bear('#ffd23f', '#fff1a8');
+D.bearGreen = bear('#6fdc8c', '#c8f7d4');
+function bear(fill, light) {
+  return G(`
+    <circle cx="74" cy="40" r="13" fill="${fill}"/><circle cx="126" cy="40" r="13" fill="${fill}"/>
+    <ellipse cx="74" cy="168" rx="20" ry="15" fill="${fill}"/><ellipse cx="126" cy="168" rx="20" ry="15" fill="${fill}"/>
+    <ellipse cx="58" cy="110" rx="14" ry="22" fill="${fill}" transform="rotate(25 58 110)"/>
+    <ellipse cx="142" cy="110" rx="14" ry="22" fill="${fill}" transform="rotate(-25 142 110)"/>
+    <ellipse cx="100" cy="126" rx="40" ry="46" fill="${fill}"/>
+    <circle cx="100" cy="66" r="34" fill="${fill}"/>
+    <ellipse cx="100" cy="78" rx="14" ry="10" fill="${light}" stroke-width="4"/>
+    <path d="M94 82 q6 6 12 0" fill="none" stroke-width="3.5"/>`,
+    `<circle cx="86" cy="60" r="4.5" fill="${INK}"/><circle cx="114" cy="60" r="4.5" fill="${INK}"/><circle cx="100" cy="74" r="4" fill="${INK}"/>
+     <ellipse cx="86" cy="122" rx="18" ry="22" fill="${light}" opacity=".55"/>` + shine(80, 48, 9, 5) + shine(80, 110, 10, 6, -60));
+}
+
+D.donutPink = donut('#ff8fbf', 21);
+D.donutChoc = donut('#8a5236', 4);
+function donut(icing, seed) {
+  return G(`
+    <path d="${circ(100, 104, 74)} ${circ(100, 104, 22)}" fill="#f2c48a" fill-rule="evenodd"/>
+    <path d="${wavyRing(100, 100, 62, 6, 7)} ${circ(100, 100, 26)}" fill="${icing}" fill-rule="evenodd"/>`,
+    sprinkles(100, 100, 60, 60, 22, seed, .52) + shine(62, 64, 14, 6, -45));
+}
+
+D.popsicle = G(`
+  <rect x="88" y="138" width="24" height="54" rx="10" fill="#f6d7a7"/>
+  <path d="M58 72 C 58 18, 142 18, 142 72 L142 140 C 142 150, 58 150, 58 140 Z" fill="#7fd3ff"/>
+  <path d="M58 72 C 58 18, 142 18, 142 72 L142 92 C 130 104, 118 84, 106 98 C 94 110, 80 88, 70 100 C 64 106, 58 100, 58 94 Z" fill="#ff8fbf"/>`,
+  shine(76, 56, 6, 16, 0, .7));
+
+D.lollipop = (() => {
+  let d = ''; for (let i = 0; i <= 160; i++) { const a = i / 160 * Math.PI * 7, r = 3 + a * 2.35; d += (i ? 'L' : 'M') + (100 + Math.cos(a) * r).toFixed(1) + ' ' + (80 + Math.sin(a) * r).toFixed(1); }
+  return G(`<rect x="93" y="120" width="14" height="74" rx="7" fill="#fff9ec"/>
+    <circle cx="100" cy="80" r="58" fill="#fff9ec"/>`,
+    `<path d="${d}" fill="none" stroke="#ff5fa2" stroke-width="12" stroke-linecap="round" clip-path="url(#lc)"/>`) +
+    `<g filter="url(#rough)"><circle cx="100" cy="80" r="58" fill="none" stroke="${INK}" stroke-width="6"/></g>` + shine(70, 50, 12, 6);
+})();
+
+D.candy = G(`
+  <path d="M60 100 L18 70 C 12 90, 12 110, 18 130 Z" fill="#ffd23f"/>
+  <path d="M140 100 L182 70 C 188 90, 188 110, 182 130 Z" fill="#ffd23f"/>
+  <ellipse cx="100" cy="100" rx="46" ry="36" fill="#ff7aa8"/>
+  <path d="M76 72 L66 124 M100 64 L92 136 M124 72 L116 128" fill="none" stroke="#fff" stroke-width="8"/>`,
+  shine(80, 82, 10, 5));
+
+D.sundae = G(`
+  <ellipse cx="100" cy="184" rx="40" ry="10" fill="#dff3ff"/>
+  <rect x="92" y="148" width="16" height="36" fill="#dff3ff"/>
+  <path d="M54 98 C 50 90, 150 90, 146 98 C 146 134, 124 154, 100 154 C 76 154, 54 134, 54 98 Z" fill="#c9f0ff" fill-opacity=".9"/>
+  <circle cx="74" cy="90" r="24" fill="#f79bb5"/>
+  <circle cx="126" cy="90" r="24" fill="#a8e6cf"/>
+  <circle cx="100" cy="76" r="28" fill="#fff3d6"/>
+  <path d="M74 62 C 80 40, 120 40, 126 62 C 116 56, 84 56, 74 62 Z" fill="#8a5236"/>
+  <path d="M100 30 c 0 -8 4 -14 12 -18" fill="none" stroke-width="4"/>
+  <circle cx="100" cy="34" r="12" fill="#e23c5c"/>`,
+  sprinkles(100, 64, 26, 10, 7, 9) + shine(70, 118, 6, 16, -15, .6) + shine(95, 30, 4, 2.5));
+
+D.cookie = G(`<path d="${wavyRing(100, 100, 74, 3, 9, 1)}" fill="#e7b06a"/>`,
+  `<path d="M70 70 l12 -4 4 12 -13 3Z M118 62 l13 2 -2 12 -12 -3Z M136 104 l10 6 -7 11 -9 -8Z M92 108 l12 -2 2 12 -12 1Z M62 120 l11 4 -4 11 -10 -6Z M110 140 l12 1 -2 11 -11 -3Z M88 152 l9 6 -6 8 -8 -6Z" fill="#4a2a1d"/>` + shine(64, 52, 12, 5, -40, .6));
+
+D.cherry = G(`
+  <path d="M96 66 C 104 40, 116 28, 132 20" fill="none"/>
+  <path d="M120 26 c 10 -18 44 -10 40 12 -18 6 -34 0 -40 -12Z" fill="#7ed957"/>
+  <circle cx="92" cy="122" r="50" fill="#e23c5c"/>`,
+  shine(70, 100, 14, 8));
+
+D.star = G(`<path d="M100 22 L122 72 L176 76 L134 110 L148 164 L100 136 L52 164 L66 110 L24 76 L78 72 Z" fill="#ffd23f"/>
+  <path d="M88 108 q12 12 24 0" fill="none" stroke-width="4.5"/>`,
+  `<circle cx="86" cy="94" r="5" fill="${INK}"/><circle cx="114" cy="94" r="5" fill="${INK}"/><circle cx="76" cy="110" r="6" fill="#ff8fbf" opacity=".7"/><circle cx="124" cy="110" r="6" fill="#ff8fbf" opacity=".7"/>`);
+
+D.rocket = G(`
+  <path d="M84 150 C 80 170, 100 196, 100 196 C 100 196, 120 170, 116 150 Z" fill="#ffa94d"/>
+  <path d="M92 150 C 90 164, 100 180, 100 180 C 100 180, 110 164, 108 150 Z" fill="#ffd23f" stroke-width="4"/>
+  <path d="M70 120 L44 156 L76 150 Z" fill="#e23c5c"/>
+  <path d="M130 120 L156 156 L124 150 Z" fill="#e23c5c"/>
+  <path d="M100 18 C 140 46, 140 120, 124 154 L76 154 C 60 120, 60 46, 100 18 Z" fill="#fff9ec"/>
+  <path d="M100 18 C 116 30, 124 44, 128 58 L72 58 C 76 44, 84 30, 100 18 Z" fill="#e23c5c"/>
+  <circle cx="100" cy="94" r="18" fill="#7fd3ff"/>`,
+  shine(94, 88, 6, 3.5) + shine(82, 80, 4, 14, 0, .5));
+
+D.planet = G(`
+  <path d="M28 110 C 20 96, 70 82, 100 82 C 130 82, 180 96, 172 110" fill="none" stroke="#ffd23f" stroke-width="14"/>
+  <circle cx="100" cy="100" r="50" fill="#c39bff"/>
+  <path d="M28 110 C 36 126, 164 126, 172 110" fill="none" stroke="${INK}" stroke-width="20"/>
+  <path d="M28 110 C 36 126, 164 126, 172 110" fill="none" stroke="#ffd23f" stroke-width="9"/>`,
+  sprinkles(100, 84, 36, 26, 8, 12) + shine(76, 72, 10, 5));
+
+D.cotton = G(`
+  <path d="M86 118 L100 196 L114 118 Z" fill="#fff9ec"/>
+  <path d="M100 126 C 66 140, 36 116, 46 90 C 30 66, 56 40, 78 50 C 86 24, 124 22, 130 48 C 156 40, 176 68, 158 90 C 168 116, 136 140, 100 126 Z" fill="#ffb3d9"/>`,
+  `<path d="M118 60 C 140 56, 158 74, 150 92 C 156 108, 140 122, 120 118 C 132 100, 124 80, 118 60 Z" fill="#a8dcff" opacity=".9"/>` + shine(70, 70, 12, 6));
+
+D.heart = G(`<path d="M100 170 C 40 130, 24 96, 34 70 C 46 40, 86 38, 100 66 C 114 38, 154 40, 166 70 C 176 96, 160 130, 100 170 Z" fill="#ff8fbf"/>`, shine(62, 72, 12, 6, -50));
+
+D.sprinkle = (() => {
+  const cols = ['#ff6fa5', '#ffd23f', '#4fc3f7', '#7ed957', '#b388ff'];
+  let o = ''; [[60, 60, 30], [130, 50, -40], [100, 110, 70], [50, 140, -10], [150, 130, 20]].forEach(([x, y, r], i) => o += `<rect x="${x - 22}" y="${y - 8}" width="44" height="16" rx="8" fill="${cols[i]}" transform="rotate(${r} ${x} ${y})"/>`);
+  return G(o);
+})();
+
+D.shake = G(`
+  <path d="M62 66 L138 66 L126 186 L74 186 Z" fill="#ffd6e7"/>
+  <path d="M66 96 L134 96 M70 132 L130 132" fill="none" stroke="#fff" stroke-width="7"/>
+  <path d="M112 66 L134 6" fill="none" stroke-width="12"/>
+  <path d="M112 66 L134 6" fill="none" stroke="#7fd3ff" stroke-width="5"/>
+  <path d="M56 66 C 50 40, 84 30, 100 38 C 116 30, 150 40, 144 66 Z" fill="#fff9ec"/>
+  <circle cx="86" cy="30" r="11" fill="#e23c5c"/>`,
+  shine(80, 120, 5, 18, 0, .6));
+
+// ---------- builder pieces ----------
+const S = {};
+S.strawberry = scoop('#f79bb5', '', `<path d="M70 82 l6 -2 2 6 -6 1Z M124 72 l6 1 -1 6 -6 -1Z M100 92 l6 0 0 6 -6 0Z M140 96 l5 3 -3 5 -5 -3Z" fill="#e23c5c"/>`);
+S.mint = scoop('#a8e6cf', '', chips([[70, 84, 10], [100, 66, -20], [126, 80, 40], [112, 98, 70], [84, 102, -30], [146, 96, 15]]));
+S.chocolate = scoop('#9a5b3c', '', '');
+S.vanilla = scoop('#fff3d6', '', `<circle cx="90" cy="80" r="2" fill="#5b3a2a"/><circle cx="120" cy="70" r="2" fill="#5b3a2a"/><circle cx="130" cy="96" r="2" fill="#5b3a2a"/><circle cx="76" cy="98" r="2" fill="#5b3a2a"/><circle cx="104" cy="96" r="2" fill="#5b3a2a"/>`);
+S.cotton = scoop('#ffb3d9', '', `<path d="M110 50 C 150 52, 166 84, 160 106 C 150 98, 140 112, 128 108 C 140 90, 132 66, 110 50 Z" fill="#a8dcff" opacity=".95"/>`);
+S.mango = scoop('#ffc04d', '', '');
+S.cookiedough = scoop('#f3e2c0', '', `<path d="M70 80 h10 v9 h-10Z M114 64 h11 v9 h-11Z M128 92 h10 v10 h-10Z M92 98 h10 v8 h-10Z" fill="#c8894a" stroke="none"/>` + chips([[100, 76, 0], [80, 104, 40], [140, 78, -20]]));
+S.bubblegum = scoop('#7fd3ff', '', sprinkles(100, 82, 54, 26, 10, 31));
+S.coneEmpty = G(`<path d="M44 20 L100 190 L156 20 Z" fill="#f2b866"/>
+  <path d="M58 50 L120 120 M72 20 L138 92 M142 50 L80 120 M128 20 L62 92 M88 140 L110 164 M112 140 L90 164" fill="none" stroke-width="4"/>
+  <path d="M40 16 L160 16 L156 34 L44 34 Z" fill="#e9a24f"/>`);
+S.cherryTop = G(`<path d="M100 40 C 100 26, 106 16, 118 8" fill="none" stroke-width="5"/><circle cx="100" cy="56" r="22" fill="#e23c5c"/>`, shine(90, 48, 7, 4));
+S.sprinklesTop = (() => sprinkles(100, 60, 70, 34, 26, 77))();
+
+for (const [id, svg] of Object.entries(D)) document.body.insertAdjacentHTML('beforeend', `<svg class="d" id="${id}" viewBox="0 0 200 200">${svg}</svg>`);
+for (const [id, svg] of Object.entries(S)) {
+  const vb = id === 'coneEmpty' ? '0 0 200 200' : id === 'cherryTop' ? '0 0 200 100' : id === 'sprinklesTop' ? '0 0 200 120' : '0 0 200 150';
+  const [, , w, h] = vb.split(' ');
+  document.body.insertAdjacentHTML('beforeend', `<svg class="b" id="b-${id}" viewBox="${vb}" style="width:400px;height:${400 * h / w}px;display:block">${svg}</svg>`);
+}
+</script>
+</body></html>
