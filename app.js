@@ -1,27 +1,8 @@
-/* Sweet Stuff v3: hero crossfade, candy picker, quiet entrances */
+/* Sweet Stuff v3: candy picker, quiet entrances */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* ---------- hero: the planet's photos crossfade ---------- */
-  const photos = $$('.planet .ph');
-  if (!reduce && photos.length > 1) {
-    addEventListener('load', () => {
-      photos.forEach(im => { if (im.dataset.src) { im.srcset = im.dataset.srcset; im.src = im.dataset.src; } });
-      let i = 0, timer;
-      const tick = () => {
-        const next = photos[(i + 1) % photos.length];
-        if (!next.complete) return;
-        photos[i].classList.toggle('on', false);
-        i = (i + 1) % photos.length;
-        photos[i].classList.toggle('on', true);
-      };
-      const start = () => { clearInterval(timer); timer = setInterval(tick, 5600); };
-      document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : start());
-      start();
-    });
-  }
 
   /* ---------- candy: pick a name, the disc swaps ---------- */
   const disc = $('#disc'), fact = $('#fact');
