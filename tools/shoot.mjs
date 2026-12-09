@@ -19,11 +19,11 @@ page.on('pageerror', e => errors.push('pageerror: ' + e.message));
 await page.goto('file:///' + path.resolve(here, '..', 'index.html').split(path.sep).join('/'), { waitUntil: 'load' });
 await page.waitForTimeout(1200);
 // build a cone so the hero shows the live thing
-await page.evaluate(() => { document.getElementById('surpriseBtn').click(); });
+await page.evaluate(async () => { for (const i of [0, 1, 5]) { document.querySelectorAll('#menu .row')[i].click(); await new Promise(r => setTimeout(r, 450)); } document.getElementById('sprBtn').click(); document.getElementById('cherryBtn').click(); });
 await page.waitForTimeout(1800);
 await page.evaluate(() => { document.documentElement.classList.remove('smooth'); });
 const total = await page.evaluate(() => document.documentElement.scrollHeight);
-const step = Math.round(+h * 0.9);
+const step = Math.round(+h * 0.92);
 let i = 0;
 for (let y = 0; y < total; y += step) {
   await page.evaluate(v => window.scrollTo(0, v), y);

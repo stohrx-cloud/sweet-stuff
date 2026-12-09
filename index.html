@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sweet Stuff | Ice cream, candy and cookies on Lake Shore</title>
 <meta name="description" content="Sweet Stuff is an ice cream and candy shop at 3440 Lake Shore Blvd W in Etobicoke. Scoops, sundaes, candy from around the world and cookies.">
-<meta name="theme-color" content="#fff7ee">
+<meta name="theme-color" content="#98000a">
 <link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,500..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -22,123 +23,109 @@
   <nav class="nav wrap" aria-label="Main">
     <a class="brand" href="#top" aria-label="Sweet Stuff, home"><img src="assets/logo.webp" alt="Sweet Stuff: candies, cookies and more" width="1200" height="377"></a>
     <ul class="links">
-      <li><a href="#scoops">Scoops</a></li>
+      <li><a href="#scoops">Ice cream</a></li>
       <li><a href="#candy">Candy</a></li>
       <li><a href="#explorers">About</a></li>
       <li><a href="#visit">Visit</a></li>
     </ul>
-    <a class="btn btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Sweet+Stuff+3440+Lake+Shore+Blvd+W+Etobicoke+ON" target="_blank" rel="noopener">Directions</a>
   </nav>
 </header>
 
 <main id="top">
 
   <section class="hero wrap">
-    <div class="card hero-card">
-      <div class="hero-copy">
-        <p class="pill"><img src="assets/d/rocket.webp" alt="" width="18" height="28"> We have landed on Lake Shore</p>
-        <h1>Feel like a kid again.</h1>
-        <p class="lede">Scoops, sundaes, candy from around the world and big soft cookies. Come in, pick a flavour, and take your time.</p>
-        <div class="hero-btns">
-          <a class="btn" href="#visit">Come visit</a>
-          <a class="btn btn-ghost" href="tel:+14379005492">Call 437-900-5492</a>
-        </div>
+    <div class="hero-copy">
+      <h1>Feel like a kid again.</h1>
+      <p class="lede">Ice cream, candy and cookies on Lake Shore in Etobicoke.</p>
+      <div class="acts">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Sweet+Stuff+3440+Lake+Shore+Blvd+W+Etobicoke+ON" target="_blank" rel="noopener">Get directions</a>
+        <a class="tlink" href="tel:+14379005492">or call 437-900-5492</a>
       </div>
+    </div>
+    <figure class="hero-pic">
+      <div class="polaroid tilt-r">
+        <span class="tape" aria-hidden="true"></span>
+        <img src="assets/p/kid-1100.webp" srcset="assets/p/kid-640.webp 640w, assets/p/kid-1100.webp 1100w" sizes="(max-width: 900px) 86vw, 520px" alt="A grinning kid holding an orange ice cream cone" width="1100" height="1100" fetchpriority="high">
+      </div>
+      <img class="sticker s-cone" src="assets/d/cone.webp" alt="" width="205" height="365">
+      <img class="sticker s-heart" src="assets/d/heart.webp" alt="" width="289" height="261">
+    </figure>
+  </section>
 
-      <div class="builder" id="builder">
-        <div class="stage" id="stage" aria-live="polite">
+  <section class="sec wrap" id="scoops">
+    <div class="paper scoops">
+      <div class="menu-col">
+        <h2>Today's scoops</h2>
+        <p class="sub">Tap a flavour to build a cone.</p>
+        <ul class="menu" id="menu"></ul>
+        <h3 class="ontop">On top</h3>
+        <ul class="menu menu-top">
+          <li><button type="button" class="row" id="sprBtn" aria-pressed="false"><img src="assets/d/sprinkle.webp" alt="" width="298" height="250"><span class="nm">Rainbow sprinkles</span></button></li>
+          <li><button type="button" class="row" id="cherryBtn" aria-pressed="false"><img src="assets/d/cherry.webp" alt="" width="249" height="325"><span class="nm">A cherry</span></button></li>
+        </ul>
+      </div>
+      <div class="cone-col">
+        <div class="stage" id="stage">
           <div class="stack" id="stack"></div>
           <img class="cone-img" src="assets/d/b-coneEmpty.webp" alt="" width="400" height="400">
           <img class="cherry-img" id="cherryImg" src="assets/d/b-cherryTop.webp" alt="" width="400" height="200">
           <div class="burst" id="burst"></div>
         </div>
-        <p class="b-say" id="say">Build a cone. Tap up to three scoops.</p>
-        <div class="flavours" id="flavours" role="group" aria-label="Pick a scoop"></div>
-        <div class="b-tools">
-          <button type="button" class="chip-t" id="sprBtn" aria-pressed="false"><img src="assets/d/sprinkle.webp" alt="" width="22" height="18"> Sprinkles</button>
-          <button type="button" class="chip-t" id="cherryBtn" aria-pressed="false"><img src="assets/d/cherry.webp" alt="" width="16" height="21"> Cherry on top</button>
-          <button type="button" class="chip-t" id="surpriseBtn">Surprise me</button>
-          <button type="button" class="chip-t ghost" id="resetBtn">Start over</button>
-        </div>
+        <p class="say" id="say" aria-live="polite">An empty cone.</p>
+        <button type="button" class="tlink reset" id="resetBtn" hidden>Start over</button>
       </div>
     </div>
-  </section>
 
-  <section class="sec wrap" id="scoops">
-    <div class="head">
-      <h2>Today's scoops</h2>
-      <p>Cones, cups and sundaes, scooped big.</p>
-    </div>
-    <div class="scoop-grid" id="scoopGrid"></div>
-
-    <div class="treats">
-      <div class="card treat"><img src="assets/d/sundae.webp" alt="" width="213" height="374"><h3>Sundaes</h3><p>Three scoops, hot fudge and a cherry.</p></div>
-      <div class="card treat"><img src="assets/d/shake.webp" alt="" width="191" height="380"><h3>Milkshakes</h3><p>Thick enough to stand a straw up.</p></div>
-      <div class="card treat"><img src="assets/d/softserve.webp" alt="" width="199" height="361"><h3>Cones &amp; cups</h3><p>Waffle cone, sugar cone or a cup.</p></div>
-      <div class="card treat"><img src="assets/d/cookie.webp" alt="" width="319" height="316"><h3>Cookies</h3><p>Big, soft and made for dunking.</p></div>
+    <div class="pics">
+      <figure>
+        <img src="assets/p/cones-800.webp" srcset="assets/p/cones-800.webp 800w, assets/p/cones-1600.webp 1600w" sizes="(max-width: 700px) 92vw, 560px" alt="Four ice cream cones held up against a yellow wall" width="1600" height="1200" loading="lazy">
+        <figcaption>Waffle cones, sugar cones and cups</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/p/split-800.webp" srcset="assets/p/split-800.webp 800w, assets/p/split-1400.webp 1400w" sizes="(max-width: 700px) 92vw, 560px" alt="A banana split with whipped cream, sprinkles and three cherries" width="1400" height="934" loading="lazy">
+        <figcaption>Sundaes, banana splits and milkshakes</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="sec wrap" id="candy">
-    <div class="card candy-card">
-      <div class="head">
-        <h2>The candy wall</h2>
-        <p>Sweet, sour and spicy candy from all over the world.</p>
+    <div class="paper candy">
+      <img class="candy-pic" src="assets/p/candywall-800.webp" srcset="assets/p/candywall-800.webp 800w, assets/p/candywall-1400.webp 1333w" sizes="(max-width: 900px) 92vw, 600px" alt="Shelves of candy jars" width="1333" height="1000" loading="lazy">
+      <div class="candy-copy">
+        <h2>Candy from all over the world.</h2>
+        <p>Sweet, sour and spicy. Lately on the shelf: maple bacon cotton candy and Pez.</p>
+        <img class="sticker s-bears" src="assets/d/bearRed.webp" alt="" width="244" height="326">
+        <img class="sticker s-drop" src="assets/d/gumdropGreen.webp" alt="" width="224" height="253">
       </div>
-      <div class="jars">
-        <article class="jar jar-sweet">
-          <div class="jar-pile"><img src="assets/d/bearRed.webp" alt="" width="244" height="326"><img src="assets/d/gumdropGreen.webp" alt="" width="224" height="253"><img src="assets/d/bearYellow.webp" alt="" width="244" height="326"></div>
-          <h3>Sweet</h3>
-          <p>Gummy bears, gumdrops and the classics you grew up on.</p>
-        </article>
-        <article class="jar jar-sour">
-          <div class="jar-pile"><img src="assets/d/candy.webp" alt="" width="357" height="160"><img src="assets/d/gumdropPurple.webp" alt="" width="224" height="253"><img src="assets/d/bearGreen.webp" alt="" width="244" height="326"></div>
-          <h3>Sour</h3>
-          <p>Puckery, fizzy and a little bit dangerous.</p>
-        </article>
-        <article class="jar jar-spicy">
-          <div class="jar-pile"><img src="assets/d/gumdropOrange.webp" alt="" width="224" height="253"><img src="assets/d/lollipop.webp" alt="" width="245" height="357"><img src="assets/d/star.webp" alt="" width="314" height="295"></div>
-          <h3>Spicy</h3>
-          <p>Hot candy for the brave ones.</p>
-        </article>
-      </div>
-      <p class="seen"><img src="assets/d/cotton.webp" alt="" width="26" height="35"><span>Spotted on the shelf lately: <b>maple bacon cotton candy</b> and <b>Pez</b>.</span></p>
     </div>
   </section>
 
   <section class="sec wrap" id="explorers">
-    <div class="card explorers">
-      <figure class="polaroid">
+    <div class="explorers">
+      <figure class="polaroid tilt-l">
         <span class="tape" aria-hidden="true"></span>
-        <img src="assets/astronaut.jpg" alt="A painted astronaut in a splash of pink, yellow and blue" width="800" height="784" loading="lazy">
+        <img src="assets/astronaut.jpg" alt="A painted astronaut in splashes of pink, yellow and blue" width="800" height="784" loading="lazy">
       </figure>
       <div class="ex-copy">
         <h2>We are Explorers.</h2>
         <p>Thank you for joining us on our delicious journey to find the finest ice cream, candies and cookies in the universe. We can't wait to see you.</p>
-        <div class="crew">
-          <img src="assets/d/planet.webp" alt="" width="327" height="215">
-          <div>
-            <h3>Join the Explorer crew</h3>
-            <p>Collect points with our loyalty card every visit. Ask at the counter.</p>
-          </div>
-        </div>
+        <p class="note">Ask about the Explorer loyalty card next time you're in.</p>
       </div>
     </div>
   </section>
 
   <section class="sec wrap" id="visit">
-    <div class="card visit">
-      <div class="v-main">
-        <h2>Come say hi</h2>
+    <div class="paper visit">
+      <div>
+        <h2>Come say hi.</h2>
         <a class="addr" href="https://www.google.com/maps/search/?api=1&query=Sweet+Stuff+3440+Lake+Shore+Blvd+W+Etobicoke+ON" target="_blank" rel="noopener">3440 Lake Shore Blvd W<br>Etobicoke, ON M8W 1N3</a>
-        <div class="hero-btns">
-          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Sweet+Stuff+3440+Lake+Shore+Blvd+W+Etobicoke+ON" target="_blank" rel="noopener">Get directions</a>
-          <a class="btn btn-ghost" href="tel:+14379005492">437-900-5492</a>
-        </div>
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Sweet+Stuff+3440+Lake+Shore+Blvd+W+Etobicoke+ON" target="_blank" rel="noopener">Get directions</a>
       </div>
-      <ul class="v-facts">
-        <li><img src="assets/d/star.webp" alt="" width="314" height="295"><span><b>Hours</b>Our hours change with the seasons. <a href="https://www.google.com/search?q=Sweet+Stuff+Inc.+3440+Lake+Shore+Blvd+W" target="_blank" rel="noopener">See today's hours on Google</a></span></li>
-        <li><img src="assets/d/heart.webp" alt="" width="289" height="261"><span><b>Email</b><a href="mailto:sweetstuff2024inc@gmail.com">sweetstuff2024inc@gmail.com</a></span></li>      </ul>
+      <dl class="facts">
+        <div><dt>Hours</dt><dd>They change with the seasons. <a href="https://www.google.com/search?q=Sweet+Stuff+Inc.+3440+Lake+Shore+Blvd+W" target="_blank" rel="noopener">Today's hours on Google</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+14379005492">437-900-5492</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:sweetstuff2024inc@gmail.com">sweetstuff2024inc@gmail.com</a></dd></div>
+      </dl>
     </div>
   </section>
 
@@ -148,18 +135,17 @@
   <div class="wrap foot-in">
     <img class="foot-logo" src="assets/logo-cream.webp" alt="Sweet Stuff" width="1200" height="377" loading="lazy">
     <form class="news" id="news">
-      <label for="newsEmail">Stay connected with Sweet Stuff</label>
-      <p>New flavours, candy drops and Explorer news. No spam, promise.</p>
+      <label for="newsEmail">New flavours and candy, by email.</label>
       <div class="news-row">
         <input id="newsEmail" type="email" required placeholder="Your email" autocomplete="email">
-        <button class="btn btn-cream" type="submit">Subscribe</button>
+        <button class="btn btn-cream" type="submit">Sign up</button>
       </div>
-      <p class="news-ok" id="newsOk" hidden>You're on the list. See you soon!</p>
+      <p class="news-ok" id="newsOk" hidden>Thanks, you're on the list.</p>
     </form>
     <p class="small">3440 Lake Shore Blvd W, Etobicoke &middot; <a href="tel:+14379005492">437-900-5492</a> &middot; &copy; <span id="yr">2026</span> Sweet Stuff Inc.</p>
   </div>
 </footer>
 
-<script src="app.js?v=1"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
