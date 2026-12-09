@@ -73,7 +73,7 @@
   function addScoop(id) {
     if (picks.length >= MAX) {
       say.textContent = "That's three scoops! Tap Start over for a new cone.";
-      if (!reduce) stage.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-3deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0)' }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
+      if (!reduce) stage.animate([{ rotate: '0deg' }, { rotate: '-3deg' }, { rotate: '3deg' }, { rotate: '0deg' }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
       return;
     }
     const i = picks.length;
