@@ -51,7 +51,7 @@ ul{list-style:none}
 .moon{position:absolute;z-index:2;rotate:var(--r,0deg);animation:drift var(--t,11s) ease-in-out infinite alternate}
 .m1{width:92px;left:calc(100% - var(--P) * .78);top:14%;--t:12s;--r:-12deg}
 .m2{width:70px;left:calc(100% - var(--P) * .86);bottom:14%;--t:9s;--r:14deg;animation-delay:-4s}
-.m3{width:96px;left:calc(100% - var(--P) * .62);bottom:3%;--t:13s;--r:10deg;animation-delay:-7s}
+.m3{width:74px;left:calc(100% - var(--P) * .62);bottom:3%;--t:13s;--r:18deg;animation-delay:-7s}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(10px,-18px)}}
 .hero-copy{position:relative;z-index:3;padding:140px var(--m) 90px;width:calc(100% - var(--P) * .7 - 24px)}
 h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.018em;max-width:7.5em}

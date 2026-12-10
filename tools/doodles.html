@@ -78,21 +78,42 @@ function gumdrop(fill, seed) {
   return G(`<path d="M48 158 C 46 96, 70 52, 100 52 C 130 52, 154 96, 152 158 C 152 176, 48 176, 48 158 Z" fill="${fill}"/>`, dots + shine(76, 84, 14, 7, -60));
 }
 
-D.bearRed = bear('#ff5f6d', '#ffb3ba');
-D.bearYellow = bear('#ffd23f', '#fff1a8');
-D.bearGreen = bear('#6fdc8c', '#c8f7d4');
-function bear(fill, light) {
-  return G(`
-    <circle cx="74" cy="40" r="13" fill="${fill}"/><circle cx="126" cy="40" r="13" fill="${fill}"/>
-    <ellipse cx="74" cy="168" rx="20" ry="15" fill="${fill}"/><ellipse cx="126" cy="168" rx="20" ry="15" fill="${fill}"/>
-    <ellipse cx="58" cy="110" rx="14" ry="22" fill="${fill}" transform="rotate(25 58 110)"/>
-    <ellipse cx="142" cy="110" rx="14" ry="22" fill="${fill}" transform="rotate(-25 142 110)"/>
-    <ellipse cx="100" cy="126" rx="40" ry="46" fill="${fill}"/>
-    <circle cx="100" cy="66" r="34" fill="${fill}"/>
-    <ellipse cx="100" cy="78" rx="14" ry="10" fill="${light}" stroke-width="4"/>
-    <path d="M94 82 q6 6 12 0" fill="none" stroke-width="3.5"/>`,
-    `<circle cx="86" cy="60" r="4.5" fill="${INK}"/><circle cx="114" cy="60" r="4.5" fill="${INK}"/><circle cx="100" cy="74" r="4" fill="${INK}"/>
-     <ellipse cx="86" cy="122" rx="18" ry="22" fill="${light}" opacity=".55"/>` + shine(80, 48, 9, 5) + shine(80, 110, 10, 6, -60));
+D.bearRed = bear('red', '#ff3d55', '#ff9aa6', '#a3102a');
+D.bearYellow = bear('yel', '#ffbf1f', '#fff0a0', '#b56200');
+D.bearGreen = bear('grn', '#43d466', '#b9f7c8', '#16803a');
+// a gummy: one jelly silhouette, lit from inside (bright core, deep rim), glossy streaks, moulded face
+function bear(id, fill, light, deep) {
+  const parts = `
+    <circle cx="72" cy="38" r="14"/><circle cx="128" cy="38" r="14"/>
+    <ellipse cx="74" cy="170" rx="21" ry="15"/><ellipse cx="126" cy="170" rx="21" ry="15"/>
+    <ellipse cx="56" cy="112" rx="15" ry="22" transform="rotate(32 56 112)"/>
+    <ellipse cx="144" cy="112" rx="15" ry="22" transform="rotate(-32 144 112)"/>
+    <ellipse cx="100" cy="128" rx="42" ry="46"/>
+    <circle cx="100" cy="68" r="36"/>`;
+  return `<defs>
+      <radialGradient id="j-${id}" cx="46%" cy="44%" r="62%">
+        <stop offset="0" stop-color="${light}"/><stop offset=".45" stop-color="${fill}"/><stop offset="1" stop-color="${deep}"/>
+      </radialGradient>
+    </defs>` +
+    `<g filter="url(#rough)">
+      <g stroke="${deep}" stroke-width="9" stroke-linejoin="round" fill="${deep}">${parts}</g>
+      <g fill="url(#j-${id})" fill-opacity=".93">${parts}</g>
+      <g fill="none" stroke="${deep}" stroke-width="3" stroke-linecap="round" opacity=".45">
+        <path d="M66 100 q-6 14 -2 26"/><path d="M134 100 q6 14 2 26"/><path d="M76 162 q24 10 48 0"/><path d="M82 96 q18 8 36 0"/>
+      </g>
+      <ellipse cx="100" cy="132" rx="20" ry="24" fill="${light}" opacity=".35"/>
+      <ellipse cx="100" cy="80" rx="13" ry="9" fill="${light}" opacity=".55"/>
+      <circle cx="86" cy="62" r="4.6" fill="${deep}"/><circle cx="114" cy="62" r="4.6" fill="${deep}"/>
+      <ellipse cx="100" cy="76" rx="4.4" ry="3.4" fill="${deep}"/>
+      <path d="M94 83 q6 5 12 0" fill="none" stroke="${deep}" stroke-width="2.6" stroke-linecap="round"/>
+    </g>` +
+    // gloss: long curved streaks and pin-point glints, like light on wet jelly
+    `<path d="M72 52 q6 -16 22 -20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+     <path d="M74 106 q-4 18 4 34" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+     <circle cx="66" cy="30" r="3.4" fill="#fff" opacity=".9"/><circle cx="122" cy="30" r="2.6" fill="#fff" opacity=".8"/>
+     <circle cx="80" cy="150" r="2.6" fill="#fff" opacity=".8"/><circle cx="68" cy="166" r="3.2" fill="#fff" opacity=".85"/>
+     <circle cx="48" cy="104" r="2.6" fill="#fff" opacity=".8"/><circle cx="130" cy="140" r="2" fill="#fff" opacity=".6"/>
+     <circle cx="87.4" cy="60.6" r="1.4" fill="#fff"/><circle cx="115.4" cy="60.6" r="1.4" fill="#fff"/>`;
 }
 
 D.donutPink = donut('#ff8fbf', 21);

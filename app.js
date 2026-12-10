@@ -55,9 +55,8 @@
   /* ---------- floating doodles: hand-drawn bears and cones ride at 0.8x of the page (desktop) ---------- */
   const fieldIn = $('#field');
   // [file, width, height] of the drawings in assets/d
-  const FM = [['bearRed', 244, 326], ['cone', 205, 365], ['gumdropGreen', 224, 253], ['bearYellow', 244, 326], ['softserve', 199, 361],
-    ['lollipop', 245, 357], ['bearGreen', 244, 326], ['sundae', 213, 374], ['gumdropPurple', 224, 253], ['popsicle', 184, 334],
-    ['star', 314, 295], ['cone', 205, 365], ['gumdropOrange', 224, 253], ['rocket', 239, 368]];
+  // one of each before any repeats; bears kept at least four apart
+  const FM = [['gumdropGreen', 224, 253], ['donutPink', 311, 308], ['softserve', 199, 361], ['bearYellow', 272, 351], ['popsicle', 184, 334], ['candy', 357, 160], ['cone', 205, 365], ['star', 314, 295], ['bearGreen', 272, 351], ['cherry', 249, 325], ['gumdropPurple', 224, 253], ['sundae', 213, 374], ['cookie', 319, 316], ['bearRed', 272, 351], ['lollipop', 245, 357], ['cotton', 260, 345], ['shake', 191, 380], ['donutChoc', 311, 308], ['planet', 327, 215], ['gumdropOrange', 224, 253], ['heart', 289, 261]];
   const parallax = !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches;
   const RATE = 0.2;
   let seed = 11, fio;
@@ -85,19 +84,22 @@
       const yy = y + k * (y - innerHeight / 2);
       return !busy.some(o => x < o.r && x + w > o.l && yy - reach < o.b && yy + h + reach > o.t);
     };
-    const els = [];
+    const els = [], placed = [];
+    const lanes = phone ? 2 : 4, LANE = phone ? [0, 1] : [0, 2, 1, 3, 2, 0, 3, 1], minD = phone ? 230 : 320;
+    const apart = (cx, cy) => placed.every(([px, py]) => Math.hypot(px - cx, py - cy) > minD);
+    let fi = 0; // next drawing; only moves on when one is placed, so the mix holds where a slot is too crowded
     for (let i = 0; i < n; i++) {
-      const [file, fw, fh] = FM[i % FM.length];
+      const [file, fw, fh] = FM[fi % FM.length];
       const w = (phone ? 40 + rnd() * 14 : 62 + rnd() * 30) * (fw > fh ? 1.2 : 1), h = w * fh / fw;
-      const band = (span - y0) / n, side = i % 2; // alternate halves so they spread across the page
+      const band = (span - y0) / n, lw = (W - w - 16) / lanes, lane = LANE[i % LANE.length];
       let x = 0, y = 0, ok = false;
-      for (let t = 0; t < 60 && !ok; t++) {
-        const half = (W - w - 16) / 2;
-        x = 8 + (t < 30 ? side * half + rnd() * half : rnd() * (W - w - 16));
+      for (let t = 0; t < 80 && !ok; t++) {
+        x = 8 + (t < 40 ? lane * lw + rnd() * lw : rnd() * (W - w - 16)); // its own lane first, then anywhere
         y = y0 + i * band + rnd() * band;
-        ok = y + h < span && free(x, y, w, h);
+        ok = y + h < span && free(x, y, w, h) && apart(x + w / 2, y + h / 2);
       }
       if (!ok) continue;
+      placed.push([x + w / 2, y + h / 2]); fi++;
       const im = document.createElement('img');
       im.className = 'fm';
       im.src = 'assets/d/' + file + '.webp';
