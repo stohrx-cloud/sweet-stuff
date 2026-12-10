@@ -58,6 +58,15 @@ h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.0
 .lead{font-size:var(--s-lead);line-height:1.35;margin-top:36px;max-width:24ch}
 .hero-copy .btn{margin-top:44px}
 
+/* ---------- floating moons: ride slower than the page ---------- */
+main{position:relative}
+.field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.field-in{position:absolute;left:0;top:0;width:100%;will-change:transform}
+.fm{position:absolute;width:var(--w);height:var(--w);border-radius:50%;animation:drift var(--t,11s) ease-in-out var(--dl,0s) infinite alternate}
+.fm.off{animation-play-state:paused}
+.menu>*,.picker>*,.disc-wrap,.panel h2,.ab-text,.astro,.coupon{position:relative;z-index:2}
+.astro{position:absolute}
+
 /* ---------- menu ---------- */
 .menu{padding:200px var(--m) 0}
 .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
@@ -70,6 +79,7 @@ h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.0
 .dot{background:var(--c)}
 .items h3{font-size:var(--s-body);font-weight:650;letter-spacing:0}
 .items p{margin-top:4px;max-width:46ch;text-wrap:pretty}
+.note{margin-top:40px;font-size:var(--s-body);color:var(--muted)}
 .cat-head.second{margin-top:150px}
 
 /* ---------- band: the dipping cabinet from above ---------- */
@@ -206,7 +216,7 @@ h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.0
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .moon{animation:none}
+  .moon,.fm{animation:none}
   .ph,.cpic,.disc,.rise,.btn,.names button,.names button::before{transition:none}
   .pre{opacity:1;transform:none}
 }
