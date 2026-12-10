@@ -48,21 +48,21 @@ ul{list-style:none}
 .planet{position:absolute;width:var(--P);height:var(--P);right:calc(var(--P) * -.3);top:50%;margin-top:calc(var(--P) * -.5);border-radius:50%;overflow:hidden;background:var(--surface)}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease)}
 .ph.on{opacity:1}
-.moon{position:absolute;z-index:2;border-radius:50%;animation:drift var(--t,11s) ease-in-out infinite alternate}
-.m1{width:118px;left:calc(100% - var(--P) * .76);top:15%;--t:12s}
-.m2{width:84px;left:calc(100% - var(--P) * .84);bottom:16%;--t:9s;animation-delay:-4s}
-.m3{width:140px;left:calc(100% - var(--P) * .6);bottom:3%;--t:13s;animation-delay:-7s}
+.moon{position:absolute;z-index:2;rotate:var(--r,0deg);animation:drift var(--t,11s) ease-in-out infinite alternate}
+.m1{width:92px;left:calc(100% - var(--P) * .78);top:14%;--t:12s;--r:-12deg}
+.m2{width:70px;left:calc(100% - var(--P) * .86);bottom:14%;--t:9s;--r:14deg;animation-delay:-4s}
+.m3{width:96px;left:calc(100% - var(--P) * .62);bottom:3%;--t:13s;--r:10deg;animation-delay:-7s}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(10px,-18px)}}
 .hero-copy{position:relative;z-index:3;padding:140px var(--m) 90px;width:calc(100% - var(--P) * .7 - 24px)}
 h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.018em;max-width:7.5em}
 .lead{font-size:var(--s-lead);line-height:1.35;margin-top:36px;max-width:24ch}
 .hero-copy .btn{margin-top:44px}
 
-/* ---------- floating moons: ride slower than the page ---------- */
+/* ---------- floating doodles: ride slower than the page ---------- */
 main{position:relative}
 .field{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .field-in{position:absolute;left:0;top:0;width:100%;will-change:transform}
-.fm{position:absolute;width:var(--w);height:var(--w);border-radius:50%;animation:drift var(--t,11s) ease-in-out var(--dl,0s) infinite alternate}
+.fm{position:absolute;width:var(--w);height:auto;rotate:var(--r,0deg);animation:drift var(--t,11s) ease-in-out var(--dl,0s) infinite alternate}
 .fm.off{animation-play-state:paused}
 .menu>*,.picker>*,.disc-wrap,.panel h2,.ab-text,.astro,.coupon{position:relative;z-index:2}
 .astro{position:absolute}
@@ -178,8 +178,8 @@ main{position:relative}
   .bar nav{gap:20px}
   .hero{--P:94vw;display:block;min-height:0}
   .planet{position:relative;right:auto;top:auto;margin:10px 0 0 28vw}
-  .moon.m1{width:66px;left:8vw;top:calc(var(--P) * .1)}
-  .moon.m2{width:50px;left:16vw;top:calc(var(--P) * .66);bottom:auto}
+  .moon.m1{width:54px;left:8vw;top:calc(var(--P) * .08)}
+  .moon.m2{width:42px;left:15vw;top:calc(var(--P) * .6);bottom:auto}
   .moon.m3{display:none}
   .hero-copy{width:auto;padding:22px var(--m) 24px}
   .lead{margin-top:20px}
