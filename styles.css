@@ -68,7 +68,9 @@ main{position:relative}
 .astro{position:absolute}
 
 /* ---------- menu ---------- */
-.menu{padding:200px var(--m) 0}
+.menu{margin-top:120px;padding:130px var(--m) 140px;background:var(--ink);color:var(--pale)}
+.menu .note{color:var(--pale);opacity:.8}
+.fm.stick{filter:drop-shadow(2.5px 0 0 var(--pale)) drop-shadow(-2.5px 0 0 var(--pale)) drop-shadow(0 2.5px 0 var(--pale)) drop-shadow(0 -2.5px 0 var(--pale))}
 .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
 .cat-head h2{font-size:var(--s-head)}
 .count{font-size:var(--s-body);font-weight:500}
@@ -121,9 +123,9 @@ main{position:relative}
   -webkit-mask:radial-gradient(circle var(--n) at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat; /* taste-skill-ignore: notch mask, not a fill */
           mask:radial-gradient(circle var(--n) at 46% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--n) at 46% 100%,#0000 98%,#000) bottom/100% 51% no-repeat} /* taste-skill-ignore: notch mask, not a fill */
 .coupon::before{content:"";position:absolute;left:calc(46% - 2.5px);top:30px;bottom:30px;border-left:5px dotted var(--bg)}
-.c-left{padding:52px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.c-left{padding:52px;display:flex;flex-direction:column;gap:28px}
+.c-map{flex:1;min-height:380px;width:100%;border:0;border-radius:14px;background:var(--bg);display:block}
 .c-left h2{font-size:var(--s-head);font-weight:700}
-.c-addr{font-size:var(--s-lead);line-height:1.3;font-weight:500}
 .c-right{padding:52px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
 .c-right dl{display:grid;gap:22px}
 .c-right dt{font-weight:600;font-size:var(--s-small)}
@@ -163,7 +165,7 @@ main{position:relative}
   .panel{grid-template-columns:1fr;gap:48px;padding:56px 36px calc(min(60vw,420px) + 72px)}
   .ab-text{max-width:520px}
   .astro{width:min(60vw,420px);bottom:36px;left:auto;right:36px}
-  .coupon{--cut:250px;grid-template-columns:1fr;grid-template-rows:var(--cut) auto;-webkit-mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat; /* taste-skill-ignore: notch mask, not a fill */
+  .coupon{--cut:500px;grid-template-columns:1fr;grid-template-rows:var(--cut) auto;-webkit-mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat; /* taste-skill-ignore: notch mask, not a fill */
           mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat} /* taste-skill-ignore: notch mask, not a fill */
   .coupon::before{left:30px;right:30px;top:calc(var(--cut) - 2.5px);bottom:auto;border-left:0;border-top:5px dotted var(--bg)}
   .foot-row{grid-template-columns:1fr 1fr}
@@ -184,7 +186,7 @@ main{position:relative}
   .hero-copy{width:auto;padding:22px var(--m) 24px}
   .lead{margin-top:20px}
   .hero-copy .btn{margin-top:28px;width:100%}
-  .menu{padding-top:110px}
+  .menu{margin-top:72px;padding:84px var(--m) 96px}
   .cat-head{flex-wrap:wrap;gap:6px 16px}
   .items{grid-template-columns:1fr;margin-top:34px;gap:24px}
   .items li{grid-template-columns:56px 1fr;gap:16px}
@@ -205,7 +207,8 @@ main{position:relative}
   .ab-text{gap:36px}
   .astro{width:80vw;left:calc(50% - 40vw);right:auto;bottom:26px}
   .visit{padding-top:110px}
-  .coupon{--cut:220px}
+  .coupon{--cut:430px}
+  .c-map{min-height:280px}
   .c-left,.c-right{padding:34px 24px}
   .foot{margin-top:110px;padding-top:70px}
   .foot-row{grid-template-columns:1fr;gap:36px;margin-top:48px}

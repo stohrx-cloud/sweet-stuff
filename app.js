@@ -79,7 +79,8 @@
       if (/^(H2|H3|P)$/.test(el.tagName)) { rg.selectNodeContents(el); r = rg.getBoundingClientRect(); } // the words, not the block
       return { l: r.left - 16, r: r.right + 16, t: r.top + scrollY - mt, b: r.bottom + scrollY - mt };
     });
-    const k = parallax ? RATE / (1 - RATE) : 0, reach = parallax ? innerHeight * RATE * .5 : 20;
+    const red = $('.menu').getBoundingClientRect(), rt0 = red.top + scrollY - mt, rb0 = red.bottom + scrollY - mt; // the red menu block
+    const k = parallax ? RATE / (1 - RATE) : 0, reach = parallax ? innerHeight * k * .6 : 20;
     const free = (x, y, w, h) => {
       const yy = y + k * (y - innerHeight / 2);
       return !busy.some(o => x < o.r && x + w > o.l && yy - reach < o.b && yy + h + reach > o.t);
@@ -100,8 +101,9 @@
       }
       if (!ok) continue;
       placed.push([x + w / 2, y + h / 2]); fi++;
+      const yy = y + k * (y - innerHeight / 2), onRed = yy + h > rt0 && yy < rb0; // a cream sticker edge so it reads on red
       const im = document.createElement('img');
-      im.className = 'fm';
+      im.className = onRed ? 'fm stick' : 'fm';
       im.src = 'assets/d/' + file + '.webp';
       im.alt = ''; im.decoding = 'async'; im.loading = 'lazy'; im.width = fw; im.height = fh;
       im.style.cssText = `left:${x | 0}px;top:${y | 0}px;--w:${w | 0}px;--r:${((rnd() - .5) * 36).toFixed(0)}deg;--t:${(9 + rnd() * 5).toFixed(1)}s;--dl:${(-rnd() * 9).toFixed(1)}s`;
