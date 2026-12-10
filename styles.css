@@ -16,8 +16,8 @@
   --ease:cubic-bezier(.4,0,.2,1);
 }
 *{box-sizing:border-box}
-html{background:var(--bg) url(assets/sprinkles.svg) 0 0/640px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg) url(assets/sprinkles.svg) 0 0/640px;color:var(--ink);font:400 var(--s-body)/1.5 var(--font);font-optical-sizing:auto;overflow-x:clip}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.5 var(--font);font-optical-sizing:auto;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.012em;line-height:1.05}
@@ -44,16 +44,16 @@ ul{list-style:none}
 .bar nav a:hover{text-decoration-color:currentColor}
 
 /* ---------- hero: the planet ---------- */
-.hero{--P:min(120vh,76vw);position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
-.planet{position:absolute;width:var(--P);height:var(--P);right:calc(var(--P) * -.3);top:50%;margin-top:calc(var(--P) * -.5);border-radius:50%;overflow:hidden;background:var(--surface)}
+.hero{--P:min(76vh,46vw);position:relative;min-height:100svh;overflow:hidden;display:flex;align-items:center}
+.planet{position:absolute;width:var(--P);height:var(--P);right:var(--m);top:calc(50% + 30px);margin-top:calc(var(--P) * -.5);border-radius:50%;overflow:hidden;background:var(--surface)}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease)}
 .ph.on{opacity:1}
 .moon{position:absolute;z-index:2;rotate:var(--r,0deg);animation:drift var(--t,11s) ease-in-out infinite alternate}
-.m1{width:92px;left:calc(100% - var(--P) * .78);top:14%;--t:12s;--r:-12deg}
-.m2{width:70px;left:calc(100% - var(--P) * .86);bottom:14%;--t:9s;--r:14deg;animation-delay:-4s}
-.m3{width:74px;left:calc(100% - var(--P) * .62);bottom:3%;--t:13s;--r:18deg;animation-delay:-7s}
+.m1{width:92px;left:calc(100% - var(--m) - var(--P) - 50px);top:16%;--t:12s;--r:-12deg}
+.m2{width:70px;left:calc(100% - var(--m) - var(--P) - 20px);bottom:10%;--t:9s;--r:14deg;animation-delay:-4s}
+.m3{width:74px;right:calc(var(--m) + var(--P) * .1 + 20px);bottom:4%;--t:13s;--r:18deg;animation-delay:-7s}
 @keyframes drift{from{transform:translate(0,0)}to{transform:translate(10px,-18px)}}
-.hero-copy{position:relative;z-index:3;padding:140px var(--m) 90px;width:calc(100% - var(--P) * .7 - 24px)}
+.hero-copy{position:relative;z-index:3;padding:140px var(--m) 90px;width:calc(100% - var(--P) - var(--m) - 60px)}
 h1{font-size:var(--s-display);font-weight:800;line-height:.95;letter-spacing:-.018em;max-width:7.5em}
 .lead{font-size:var(--s-lead);line-height:1.35;margin-top:36px;max-width:24ch}
 .hero-copy .btn{margin-top:44px}
@@ -83,11 +83,11 @@ main{position:relative}
 .cat-head.second{margin-top:150px}
 
 /* ---------- band: the dipping cabinet from above ---------- */
-.band{display:flex;height:7vw;overflow:hidden;margin-top:120px}
-.band span{flex:none;width:12vw;height:12vw;border-radius:50%;background:var(--c);margin-right:-.6vw}
+.band{display:flex;justify-content:center;gap:min(1.2vw,14px);padding:0 var(--m);margin-top:120px}
+.band span{flex:1 1 0;max-width:140px;aspect-ratio:1;border-radius:50%;background:var(--c)}
 
 /* ---------- candy: object on a disc ---------- */
-.candy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:40px;min-height:100svh;padding:150px var(--m) 120px;background:var(--surface) url(assets/sprinkles.svg) 230px 310px/640px}
+.candy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:40px;min-height:100svh;padding:150px var(--m) 120px;background:var(--surface)}
 .picker{order:-1;padding-bottom:4vh}
 .picker h2,.names button{font-size:var(--s-head);line-height:1.12;letter-spacing:-.012em}
 .picker h2{color:var(--muted);font-weight:600;margin-bottom:18px;max-width:12em}
@@ -112,7 +112,7 @@ main{position:relative}
 .ab-text h3{font-size:var(--s-lead)}
 .ab-text p{margin-top:12px}
 .ab-text .btn{justify-self:start}
-.astro{position:absolute;left:56px;bottom:calc(min(40vw,560px) * -.22);width:min(40vw,560px);aspect-ratio:1;border-radius:50%;overflow:hidden}
+.astro{position:absolute;left:56px;bottom:56px;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden}
 .astro img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- visit: the coupon ---------- */
@@ -160,9 +160,9 @@ main{position:relative}
   .disc-wrap{order:-1}
   .spicy{margin-top:0}
   .disc{--D:min(70vw,520px)}
-  .panel{grid-template-columns:1fr;gap:48px;padding:56px 36px calc(min(60vw,420px) * .8)}
+  .panel{grid-template-columns:1fr;gap:48px;padding:56px 36px calc(min(60vw,420px) + 72px)}
   .ab-text{max-width:520px}
-  .astro{width:min(60vw,420px);bottom:calc(min(60vw,420px) * -.25);left:auto;right:36px}
+  .astro{width:min(60vw,420px);bottom:36px;left:auto;right:36px}
   .coupon{--cut:250px;grid-template-columns:1fr;grid-template-rows:var(--cut) auto;-webkit-mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat; /* taste-skill-ignore: notch mask, not a fill */
           mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat} /* taste-skill-ignore: notch mask, not a fill */
   .coupon::before{left:30px;right:30px;top:calc(var(--cut) - 2.5px);bottom:auto;border-left:0;border-top:5px dotted var(--bg)}
@@ -176,10 +176,10 @@ main{position:relative}
   .bar{position:relative;flex-direction:column;align-items:center;gap:12px;padding:18px var(--m) 0}
   .brand img{width:150px}
   .bar nav{gap:20px}
-  .hero{--P:94vw;display:block;min-height:0}
-  .planet{position:relative;right:auto;top:auto;margin:10px 0 0 28vw}
-  .moon.m1{width:54px;left:8vw;top:calc(var(--P) * .08)}
-  .moon.m2{width:42px;left:15vw;top:calc(var(--P) * .6);bottom:auto}
+  .hero{--P:84vw;display:block;min-height:0}
+  .planet{position:relative;right:auto;top:auto;margin:14px auto 0}
+  .moon.m1{width:50px;left:4vw;top:calc(var(--P) * .04 + 24px)}
+  .moon.m2{width:40px;left:auto;right:calc(4vw + 14px);top:calc(var(--P) * .78);bottom:auto}
   .moon.m3{display:none}
   .hero-copy{width:auto;padding:22px var(--m) 24px}
   .lead{margin-top:20px}
@@ -191,8 +191,7 @@ main{position:relative}
   .dot,.items img{width:56px;height:56px}
   .items p{font-size:16px}
   .cat-head.second{margin-top:96px}
-  .band{margin-top:120px;height:11vw}
-  .band span{width:20vw;height:20vw}
+  .band{margin-top:96px}
   .candy{padding:96px var(--m) 72px;gap:28px}
   .disc{--D:86vw}
   .names{display:flex;flex-wrap:wrap;gap:6px 20px}
@@ -201,10 +200,10 @@ main{position:relative}
   .picker h2,.names button{font-size:var(--s-lead)}
   .picker h2{font-size:var(--s-head);color:var(--ink);font-weight:600}
   .about{padding:10px}
-  .panel{padding:44px 22px calc(86vw * .8);min-height:0}
+  .panel{padding:44px 22px calc(80vw + 52px);min-height:0}
   .panel h2{font-size:clamp(42px,12vw,56px)}
   .ab-text{gap:36px}
-  .astro{width:86vw;left:calc(50% - 43vw);right:auto;bottom:calc(86vw * -.22)}
+  .astro{width:80vw;left:calc(50% - 40vw);right:auto;bottom:26px}
   .visit{padding-top:110px}
   .coupon{--cut:220px}
   .c-left,.c-right{padding:34px 24px}

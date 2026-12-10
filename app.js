@@ -91,10 +91,10 @@
     for (let i = 0; i < n; i++) {
       const [file, fw, fh] = FM[fi % FM.length];
       const w = (phone ? 40 + rnd() * 14 : 62 + rnd() * 30) * (fw > fh ? 1.2 : 1), h = w * fh / fw;
-      const band = (span - y0) / n, lw = (W - w - 16) / lanes, lane = LANE[i % LANE.length];
+      const band = (span - y0) / n, lw = (W - w - 48) / lanes, lane = LANE[i % LANE.length];
       let x = 0, y = 0, ok = false;
       for (let t = 0; t < 80 && !ok; t++) {
-        x = 8 + (t < 40 ? lane * lw + rnd() * lw : rnd() * (W - w - 16)); // its own lane first, then anywhere
+        x = 16 + (t < 40 ? lane * lw + rnd() * lw : rnd() * (W - w - 48)); // room for the tilt and the drift // its own lane first, then anywhere
         y = y0 + i * band + rnd() * band;
         ok = y + h < span && free(x, y, w, h) && apart(x + w / 2, y + h / 2);
       }
