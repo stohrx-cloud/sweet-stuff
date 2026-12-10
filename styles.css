@@ -16,8 +16,8 @@
   --ease:cubic-bezier(.4,0,.2,1);
 }
 *{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--s-body)/1.5 var(--font);font-optical-sizing:auto;overflow-x:clip}
+html{background:var(--bg) url(assets/sprinkles.svg) 0 0/640px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg) url(assets/sprinkles.svg) 0 0/640px;color:var(--ink);font:400 var(--s-body)/1.5 var(--font);font-optical-sizing:auto;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.012em;line-height:1.05}
@@ -87,7 +87,7 @@ main{position:relative}
 .band span{flex:none;width:12vw;height:12vw;border-radius:50%;background:var(--c);margin-right:-.6vw}
 
 /* ---------- candy: object on a disc ---------- */
-.candy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:40px;min-height:100svh;padding:150px var(--m) 120px;background:var(--surface)}
+.candy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:40px;min-height:100svh;padding:150px var(--m) 120px;background:var(--surface) url(assets/sprinkles.svg) 230px 310px/640px}
 .picker{order:-1;padding-bottom:4vh}
 .picker h2,.names button{font-size:var(--s-head);line-height:1.12;letter-spacing:-.012em}
 .picker h2{color:var(--muted);font-weight:600;margin-bottom:18px;max-width:12em}
@@ -173,7 +173,7 @@ main{position:relative}
 /* ---------- phone: its own composition ---------- */
 @media (max-width:700px){
   :root{--s-display:clamp(46px,13vw,60px);--s-head:clamp(32px,9vw,40px)}
-  .bar{position:relative;flex-direction:column;align-items:flex-start;gap:12px;padding:18px var(--m) 0}
+  .bar{position:relative;flex-direction:column;align-items:center;gap:12px;padding:18px var(--m) 0}
   .brand img{width:150px}
   .bar nav{gap:20px}
   .hero{--P:94vw;display:block;min-height:0}
