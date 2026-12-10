@@ -74,7 +74,7 @@
     // keep clear of words and pictures: where a doodle sits while it is mid-screen, with room for its drift
     const mt = main.getBoundingClientRect().top + scrollY;
     const rg = document.createRange();
-    const busy = $$('main h2, main h3, main p, .items img, .names button, .btn, .disc, .coupon, .astro, .band img, form').map(el => {
+    const busy = $$('main h2, main h3, main p, .items img, .names button, .btn, .disc, .coupon, .astro, form').map(el => {
       let r = el.getBoundingClientRect();
       if (/^(H2|H3|P)$/.test(el.tagName)) { rg.selectNodeContents(el); r = rg.getBoundingClientRect(); } // the words, not the block
       return { l: r.left - 16, r: r.right + 16, t: r.top + scrollY - mt, b: r.bottom + scrollY - mt };

@@ -84,9 +84,6 @@ main{position:relative}
 .note{margin-top:40px;font-size:var(--s-body);color:var(--muted)}
 .cat-head.second{margin-top:150px}
 
-/* ---------- band: the dipping cabinet from above ---------- */
-.band{display:flex;justify-content:center;gap:min(1.2vw,14px);padding:0 var(--m);margin-top:120px}
-.band span{flex:1 1 0;max-width:140px;aspect-ratio:1;border-radius:50%;background:var(--c)}
 
 /* ---------- candy: object on a disc ---------- */
 .candy{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:end;gap:40px;min-height:100svh;padding:150px var(--m) 120px;background:var(--surface)}
@@ -193,7 +190,6 @@ main{position:relative}
   .dot,.items img{width:56px;height:56px}
   .items p{font-size:16px}
   .cat-head.second{margin-top:96px}
-  .band{margin-top:96px}
   .candy{padding:96px var(--m) 72px;gap:28px}
   .disc{--D:86vw}
   .names{display:flex;flex-wrap:wrap;gap:6px 20px}
