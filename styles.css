@@ -6,7 +6,7 @@
   --muted:#94323c;
   --pale:#fff0f3;
   --deep:#7c0008;
-  --m:clamp(16px,2.4vw,32px);
+  --m:max(clamp(16px,2.4vw,32px),env(safe-area-inset-left),env(safe-area-inset-right)); /* clear of the notch on a sideways iPhone */
   --font:'Bricolage Grotesque',system-ui,sans-serif;
   --s-display:clamp(52px,6.2vw,108px);
   --s-head:clamp(34px,3.6vw,58px);
@@ -40,7 +40,7 @@ ul{list-style:none}
 .bar{position:absolute;z-index:5;top:0;left:0;display:flex;align-items:center;gap:40px;padding:28px var(--m)}
 .brand img{width:178px}
 .bar nav{display:flex;gap:28px}
-.bar nav a{font-size:var(--s-body);font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;padding:6px 0;transition:text-decoration-color .2s var(--ease)}
+.bar nav a{font-size:var(--s-body);font-weight:500;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;padding:10px 0;transition:text-decoration-color .2s var(--ease)}
 .bar nav a:hover{text-decoration-color:currentColor}
 
 /* ---------- hero: the planet ---------- */
@@ -70,7 +70,7 @@ main{position:relative}
 /* ---------- menu ---------- */
 .menu{margin-top:120px;padding:130px var(--m) 140px;background:var(--ink);color:var(--pale)}
 .menu .note{color:var(--pale);opacity:.8}
-.fm.stick{filter:drop-shadow(2.5px 0 0 var(--pale)) drop-shadow(-2.5px 0 0 var(--pale)) drop-shadow(0 2.5px 0 var(--pale)) drop-shadow(0 -2.5px 0 var(--pale))}
+.fm.stick{filter:drop-shadow(2.5px 0 0 var(--pale)) drop-shadow(-2.5px 0 0 var(--pale)) drop-shadow(0 2.5px 0 var(--pale)) drop-shadow(0 -2.5px 0 var(--pale))} /* taste-skill-ignore: a hard cream sticker outline, not a shadow */
 .cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
 .cat-head h2{font-size:var(--s-head)}
 .count{font-size:var(--s-body);font-weight:500}
@@ -104,14 +104,13 @@ main{position:relative}
 .fact{margin-top:28px;font-size:var(--s-body);font-weight:500;text-align:center;max-width:30ch;min-height:3em}
 
 /* ---------- about: inset red panel ---------- */
-.about{padding:20px}
-.panel{position:relative;overflow:hidden;min-height:max(100svh,760px);background:var(--ink);color:var(--pale);display:grid;grid-template-columns:62fr 38fr;padding:72px 56px}
+.panel{position:relative;overflow:hidden;min-height:max(100svh,760px);background:var(--ink);color:var(--pale);display:grid;grid-template-columns:62fr 38fr;padding:130px var(--m)}
 .panel h2{font-size:var(--s-display);font-weight:800;line-height:.97;letter-spacing:-.018em;max-width:6em}
 .ab-text{display:grid;gap:56px;align-content:start;max-width:340px;padding-top:12px}
 .ab-text h3{font-size:var(--s-lead)}
 .ab-text p{margin-top:12px}
 .ab-text .btn{justify-self:start}
-.astro{position:absolute;left:56px;bottom:56px;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden}
+.astro{position:absolute;left:var(--m);bottom:96px;width:min(34vw,460px);aspect-ratio:1;border-radius:50%;overflow:hidden}
 .astro img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- visit: the coupon ---------- */
@@ -127,7 +126,7 @@ main{position:relative}
 .c-right dl{display:grid;gap:22px}
 .c-right dt{font-weight:600;font-size:var(--s-small)}
 .c-right dd{margin-top:2px;overflow-wrap:anywhere}
-.c-right dd a{text-underline-offset:4px;text-decoration-thickness:1.5px}
+.c-right dd a{text-underline-offset:4px;text-decoration-thickness:1.5px;padding:11px 0} /* a thumb-sized hit area; inline padding leaves the lines where they are */
 .btn-wide{width:100%}
 
 /* ---------- footer: the mark, large ---------- */
@@ -141,7 +140,9 @@ main{position:relative}
 .news input::placeholder{color:#ffc4cb}
 .news input:focus-visible{outline:3px solid var(--pale);outline-offset:2px}
 .news-ok{font-weight:600}
-.foot-links{display:grid;gap:10px}
+.foot-links{display:grid;gap:0;justify-items:start}
+.foot-links a{padding:9px 0}
+.foot-addr a{padding:11px 0}
 .foot-links a,.foot-addr a{text-decoration:none}
 .foot-links a:hover,.foot-addr a:hover{text-decoration:underline;text-underline-offset:4px}
 .small{margin-top:80px;font-size:var(--s-small);color:#ffd3d8}
@@ -159,9 +160,9 @@ main{position:relative}
   .disc-wrap{order:-1}
   .spicy{margin-top:0}
   .disc{--D:min(70vw,520px)}
-  .panel{grid-template-columns:1fr;gap:48px;padding:56px 36px calc(min(60vw,420px) + 72px)}
+  .panel{grid-template-columns:1fr;gap:48px;padding:96px var(--m) calc(min(60vw,420px) + 96px)}
   .ab-text{max-width:520px}
-  .astro{width:min(60vw,420px);bottom:36px;left:auto;right:36px}
+  .astro{width:min(60vw,420px);bottom:56px;left:auto;right:var(--m)}
   .coupon{--cut:500px;grid-template-columns:1fr;grid-template-rows:var(--cut) auto;-webkit-mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat; /* taste-skill-ignore: notch mask, not a fill */
           mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat} /* taste-skill-ignore: notch mask, not a fill */
   .coupon::before{left:30px;right:30px;top:calc(var(--cut) - 2.5px);bottom:auto;border-left:0;border-top:5px dotted var(--bg)}
@@ -196,12 +197,13 @@ main{position:relative}
   .names button::before{display:none}
   .names button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
   .picker h2,.names button{font-size:var(--s-lead)}
+  .names{gap:0 22px}
+  .names button{padding:9px 0}
   .picker h2{font-size:var(--s-head);color:var(--ink);font-weight:600}
-  .about{padding:10px}
-  .panel{padding:44px 22px calc(80vw + 52px);min-height:0}
+  .panel{padding:84px var(--m) calc(80vw + 72px);min-height:0}
   .panel h2{font-size:clamp(42px,12vw,56px)}
   .ab-text{gap:36px}
-  .astro{width:80vw;left:calc(50% - 40vw);right:auto;bottom:26px}
+  .astro{width:80vw;left:calc(50% - 40vw);right:auto;bottom:48px}
   .visit{padding-top:110px}
   .coupon{--cut:430px}
   .c-map{min-height:280px}

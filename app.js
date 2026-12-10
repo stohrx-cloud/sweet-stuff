@@ -74,12 +74,15 @@
     // keep clear of words and pictures: where a doodle sits while it is mid-screen, with room for its drift
     const mt = main.getBoundingClientRect().top + scrollY;
     const rg = document.createRange();
+    // where a thing rests: take off any fade-in nudge still on it or its parents
+    const nudge = el => { let x = 0, y = 0; for (let a = el; a && a !== main; a = a.parentElement) { const t = getComputedStyle(a).transform; if (t && t !== 'none') { const m = new DOMMatrixReadOnly(t); x += m.m41; y += m.m42; } } return [x, y]; };
     const busy = $$('main h2, main h3, main p, .items img, .names button, .btn, .disc, .coupon, .astro, form').map(el => {
       let r = el.getBoundingClientRect();
       if (/^(H2|H3|P)$/.test(el.tagName)) { rg.selectNodeContents(el); r = rg.getBoundingClientRect(); } // the words, not the block
-      return { l: r.left - 16, r: r.right + 16, t: r.top + scrollY - mt, b: r.bottom + scrollY - mt };
+      const [nx, ny] = nudge(el);
+      return { l: r.left - nx - 16, r: r.right - nx + 16, t: r.top - ny + scrollY - mt, b: r.bottom - ny + scrollY - mt };
     });
-    const red = $('.menu').getBoundingClientRect(), rt0 = red.top + scrollY - mt, rb0 = red.bottom + scrollY - mt; // the red menu block
+    const reds = ['.menu', '.panel'].map(q => { const r = $(q).getBoundingClientRect(); return [r.top + scrollY - mt, r.bottom + scrollY - mt]; }); // the red blocks
     const k = parallax ? RATE / (1 - RATE) : 0, reach = parallax ? innerHeight * k * .6 : 20;
     const free = (x, y, w, h) => {
       const yy = y + k * (y - innerHeight / 2);
@@ -101,7 +104,7 @@
       }
       if (!ok) continue;
       placed.push([x + w / 2, y + h / 2]); fi++;
-      const yy = y + k * (y - innerHeight / 2), onRed = yy + h > rt0 && yy < rb0; // a cream sticker edge so it reads on red
+      const yy = y + k * (y - innerHeight / 2), onRed = reds.some(([t, b]) => yy + h > t && yy < b); // a cream sticker edge so it reads on red
       const im = document.createElement('img');
       im.className = onRed ? 'fm stick' : 'fm';
       im.src = 'assets/d/' + file + '.webp';
@@ -125,6 +128,14 @@
   const settle = () => { lastW = 0; relayout(); };
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
   addEventListener('load', settle);
+  // a late font or picture can re-wrap the words: place the doodles again once things settle
+  let st;
+  const soon = () => { clearTimeout(st); st = setTimeout(settle, 150); };
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', soon);
+  if ('ResizeObserver' in window) {
+    let lastH = 0;
+    new ResizeObserver(() => { const h = $('main').offsetHeight; if (Math.abs(h - lastH) > 2) { lastH = h; soon(); } }).observe($('main'));
+  }
 
   /* ---------- newsletter (sample: nothing is sent) ---------- */
   $('#news').addEventListener('submit', e => {
