@@ -11,7 +11,8 @@
   const mem = {};
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } };
   const set = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: memory only */ } };
-  const K_PLAY = 'ss.play.v1', K_STAMPS = 'ss.passport', K_PREVIEW = 'ss.preview';
+  const K_PLAY = 'ss.play.v2', K_STAMPS = 'ss.passport.v2', K_PREVIEW = 'ss.preview.v2';
+  try { ['ss.play.v1', 'ss.passport', 'ss.preview'].forEach(k => localStorage.removeItem(k)); } catch (e) { /* nothing saved */ } // saves from before the 2026-12-13 reset
 
   /* ---------- the shop's day (Toronto) ---------- */
   const fmt = new Intl.DateTimeFormat('en-CA', { timeZone: D.settings.tz, year: 'numeric', month: '2-digit', day: '2-digit' });
