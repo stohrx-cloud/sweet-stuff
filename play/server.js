@@ -31,7 +31,8 @@
     return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   }
   const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
-  const pickOf = (list, day, salt) => shuffle(list, rng('order:' + salt))[((dayNo(day) % list.length) + list.length) % list.length];
+  const pickOf = (list, day, salt, n) => shuffle(list, rng('order:' + salt))[(((dayNo(day) + (n || 0)) % list.length) + list.length) % list.length];
+  const tag = n => (n ? ':' + n : ''); // preview only: "New puzzle" asks for puzzle number n of the day; the real game only ever has number 0
 
   // right spot / wrong spot / not in it, counting repeats the way word games do
   function markAll(guess, answer) {
@@ -45,7 +46,7 @@
   const G = {
     code: {
       tries: D.code.tries,
-      make: day => { const ids = D.code.sweets.map(s => s.id), r = rng(day + ':code'), code = []; while (code.length < D.code.slots) code.push(ids[Math.floor(r() * ids.length)]); return { code }; }, // a sweet can repeat
+      make: (day, n) => { const ids = D.code.sweets.map(s => s.id), r = rng(day + ':code' + tag(n)), code = []; while (code.length < D.code.slots) code.push(ids[Math.floor(r() * ids.length)]); return { code }; }, // a sweet can repeat
       open: () => ({ slots: D.code.slots, sweets: D.code.sweets }),
       play(p, st, m) {
         const pick = m && m.pick, ids = D.code.sweets.map(s => s.id);
@@ -62,7 +63,7 @@
 
     word: {
       tries: D.word.tries,
-      make: day => ({ word: pickOf(D.word.words, day, 'word') }),
+      make: (day, n) => ({ word: pickOf(D.word.words, day, 'word', n) }),
       open: () => ({ letters: 5 }),
       play(p, st, m) {
         const w = m && m.word;
@@ -79,7 +80,7 @@
 
     hop: {
       tries: D.hop.tries,
-      make: day => { const r = rng(day + ':hop'); return { x: Math.floor(r() * D.hop.size), y: Math.floor(r() * D.hop.size) }; },
+      make: (day, n) => { const r = rng(day + ':hop' + tag(n)); return { x: Math.floor(r() * D.hop.size), y: Math.floor(r() * D.hop.size) }; },
       open: () => ({ size: D.hop.size }),
       play(p, st, m) {
         const x = m && m.x, y = m && m.y, n = D.hop.size;
@@ -96,7 +97,7 @@
 
     melt: {
       tries: D.melt.misses,
-      make: day => { const x = pickOf(D.melt.phrases, day, 'melt'); return { phrase: x.t, hint: x.h }; },
+      make: (day, n) => { const x = pickOf(D.melt.phrases, day, 'melt', n); return { phrase: x.t, hint: x.h }; },
       open: p => ({ pattern: p.phrase.replace(/[A-Z]/g, '_'), hint: p.hint }),
       play(p, st, m) {
         const L = m && m.letter;
@@ -117,7 +118,7 @@
 
     twin: {
       tries: D.twin.misses,
-      make: day => { const ids = D.twin.treats.map(f => f.id); return { cards: shuffle(ids.concat(ids), rng(day + ':twin')) }; },
+      make: (day, n) => { const ids = D.twin.treats.map(f => f.id); return { cards: shuffle(ids.concat(ids), rng(day + ':twin' + tag(n))) }; },
       open: p => ({ cards: p.cards.length, treats: D.twin.treats }),
       play(p, st, m) {
         const i = m && m.i;
@@ -144,10 +145,10 @@
   Object.assign(G, {
     alley: {
       tries: D.alley.shields,
-      make: day => {
+      make: (day, n) => {
         const A = D.alley, near = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) <= 1;
         for (let k = 0; ; k++) {
-          const r = rng(day + ':alley:' + k), start = { x: Math.floor(r() * A.w), y: A.h - 1 }, goal = { x: Math.floor(r() * A.w), y: 0 };
+          const r = rng(day + ':alley' + tag(n) + ':' + k), start = { x: Math.floor(r() * A.w), y: A.h - 1 }, goal = { x: Math.floor(r() * A.w), y: 0 };
           const free = [];
           for (let y = 0; y < A.h; y++) for (let x = 0; x < A.w; x++) { const c = { x, y }; if (!near(c, start) && !(x === goal.x && y === goal.y)) free.push(c); }
           const rocks = shuffle(free, r).slice(0, A.rocks), isRock = (x, y) => rocks.some(o => o.x === x && o.y === y);
@@ -194,7 +195,7 @@
         this._pool = all.filter((p, i) => p.reduce((a, b) => a + b, 0) >= 2 && p.some((v, k) => S.syrups[k].fruit && v === 0) && rgb.every((c, j) => j === i || far(rgb[i], c) >= S.clear));
         return this._pool;
       },
-      make(day) { const pool = this.pool(); return { p: pool[Math.floor(rng(day + ':shake')() * pool.length)] }; },
+      make(day, n) { const pool = this.pool(); return { p: pool[Math.floor(rng(day + ':shake' + tag(n))() * pool.length)] }; },
       open: p => ({ syrups: D.shake.syrups, max: D.shake.max, base: SS.mixShake(D.shake.syrups.map(() => 0)).hex, target: SS.mixShake(p.p).hex }),
       play(p, st, m) {
         const q = m && m.p;
@@ -213,7 +214,8 @@
   });
 
   /* ---------- today's play ---------- */
-  const preview = () => Object.assign({ game: null, phase: 'open', week: false }, get(K_PREVIEW, {}));
+  const preview = () => Object.assign({ game: null, phase: 'open', week: false, rounds: {} }, get(K_PREVIEW, {}));
+  const round = (pv, gid) => (pv.rounds && pv.rounds[gid]) || 0;
   const gameFor = day => D.rotation[((dayNo(day) % D.rotation.length) + D.rotation.length) % D.rotation.length];
   const blank = () => ({ moves: [], done: false, solved: false, misses: 0, entered: false });
   function load(day, gid) { const all = get(K_PLAY, {}); return all[day + ':' + gid] || blank(); }
@@ -232,7 +234,7 @@
 
   function snapshot() {
     const day = todayStr(), pv = preview(), gid = pv.game || gameFor(day), g = G[gid];
-    const puzzle = g.make(day), st = load(day, gid), stamps = get(K_STAMPS, []);
+    const puzzle = g.make(day, round(pv, gid)), st = load(day, gid), stamps = get(K_STAMPS, []);
     const mon = addDays(day, -((dow(day) + 6) % 7));
     const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((short, i) => {
       const d = addDays(mon, i), id = d === day ? gid : gameFor(d);
@@ -259,7 +261,7 @@
 
   function move(m) {
     const day = todayStr(), pv = preview(), gid = pv.game || gameFor(day), g = G[gid];
-    const puzzle = g.make(day), st = load(day, gid);
+    const puzzle = g.make(day, round(pv, gid)), st = load(day, gid);
     if (st.done) return { error: 'done' };
     const r = g.play(puzzle, st, m);
     if (r.error) return r;
@@ -286,6 +288,19 @@
       set(K_STAMPS, get(K_STAMPS, []).filter(d => d !== day));
       return later(snapshot());
     },
-    _peek() { const day = todayStr(), gid = preview().game || gameFor(day); return G[gid].answer(G[gid].make(day)); } // for the test script
+    // a new puzzle for the game on the page, so it can be played again
+    again() {
+      const day = todayStr(), pv = preview(), gid = pv.game || gameFor(day), g = G[gid];
+      const was = JSON.stringify(g.make(day, round(pv, gid)));
+      let n = round(pv, gid) + 1;
+      for (let i = 0; i < 20 && JSON.stringify(g.make(day, n)) === was; i++) n++; // never the same puzzle twice in a row
+      pv.rounds = Object.assign({}, pv.rounds, { [gid]: n });
+      set(K_PREVIEW, pv);
+      const all = get(K_PLAY, {});
+      delete all[day + ':' + gid];
+      set(K_PLAY, all);
+      return later(snapshot());
+    },
+    _peek() { const day = todayStr(), pv = preview(), gid = pv.game || gameFor(day); return G[gid].answer(G[gid].make(day, round(pv, gid))); } // for the test script
   };
 })();

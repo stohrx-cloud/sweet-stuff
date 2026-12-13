@@ -5,7 +5,12 @@
   const EMOJI = { hit: '🟩', near: '🟨', miss: '⬜' };
 
   SS.games.word = {
-    how: 'Guess the 5-letter word from the sweet shop. You get 6 tries.',
+    goal: s => 'Guess the secret ' + s.open.letters + '-letter word. You get ' + s.tries + ' tries.',
+    steps: s => [
+      'Type ' + s.open.letters + ' letters, then press Check or Enter.',
+      'Every letter gets a colour:\n{hit} right letter, right spot\n{near} in the word, but in a different spot\n{miss} not in the word',
+      'The word is always a treat, a flavour or something else from the shop.'
+    ],
     winLine: s => 'Got it in ' + s.state.moves.length + ' of ' + s.tries + '.',
     failLine: 'Out of tries.',
     answerLabel: 'The word was',

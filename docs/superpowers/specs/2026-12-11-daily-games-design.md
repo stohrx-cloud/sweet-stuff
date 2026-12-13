@@ -26,6 +26,13 @@ implementation plan, have not been rewritten yet; rewrite both before any server
   puzzle: too hard for too little payoff), Who Took the Cherry? (yes/no questions: not fun), Odd
   Scoop Out (spot the different one: thin), and the drawn scoop characters with faces and props
   (the owner did not like the style). Their code is in commit 6e9ee86 if ever wanted.
+- **How to play (2026-12-13):** every game opens with one bold goal line and three numbered
+  steps (what to tap, what the game tells you back, how it ends), with the coloured marks drawn
+  in the step that explains them. The steps fold away, and the page remembers that per game in
+  the browser. On a wide screen the words sit beside the game, so both are on the first screen.
+- **Preview bar (2026-12-13, preview only):** a bar floating at the top switches between the
+  seven games and has "New puzzle", which deals a different puzzle for the game on the page so it
+  can be played again and again. The real game has neither: one game and one puzzle a day.
 - **Mystery Shake is weaker against cheating, by nature.** It has to show the target colour, so
   the recipe can be worked out from what the page is sent even when a server checks the moves.
   Fine for a scoop of ice cream; drop it from the rotation if prizes ever grow.

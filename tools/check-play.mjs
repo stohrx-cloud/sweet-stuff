@@ -31,7 +31,7 @@ async function audit(p, where) {
   });
   r.forEach(x => note(where, x));
 }
-const pick = (p, id) => p.click(`[data-game="${id}"]`).then(() => p.waitForTimeout(250));
+const pick = async (p, id) => { if (await p.locator(`[data-game="${id}"]`).isVisible()) await p.click(`[data-game="${id}"]`); else await p.selectOption('#pvPick', id); await p.waitForTimeout(250); }; // buttons on a wide screen, a list on a narrow one
 const fresh = p => p.click('#pvReset').then(() => p.waitForTimeout(250));
 const peek = p => p.evaluate(() => SS.server._peek());
 // set the Mystery Shake pumps to a recipe
@@ -86,6 +86,18 @@ for (const [w, h] of SIZES) {
     await p.evaluate(() => document.getElementById('stage').scrollIntoView());
     await p.screenshot({ path: path.join(out, tag + '-2-failed.png') });
   }
+  // "New puzzle" in the floating bar: a different puzzle each time, and a clean board
+  for (const g of GAMES) {
+    await pick(p, g);
+    const seen = [JSON.stringify(await peek(p))];
+    for (let i = 0; i < 2; i++) { await p.click('#pvNew'); await p.waitForTimeout(300); seen.push(JSON.stringify(await peek(p))); }
+    if (seen[0] === seen[1] || seen[1] === seen[2]) note(`${engine}-${w}x${h}-${g}`, 'New puzzle gave the same puzzle again');
+    if (!(await p.evaluate(() => document.getElementById('end').hidden))) note(`${engine}-${w}x${h}-${g}`, 'New puzzle left the old game on the page');
+  }
+  // folding "How to play" away is remembered for that game
+  await pick(p, 'code'); await p.click('.howto summary'); await p.waitForTimeout(300); await p.reload(); await p.waitForTimeout(500);
+  if (await p.evaluate(() => document.getElementById('howto').open)) note(w + 'x' + h, 'How to play opened again after it was folded');
+  await p.click('.howto summary');
   // the draw: ticket, and not this time
   await pick(p, 'code'); await fresh(p); await moves.code[0](p);
   for (const ph of ['won', 'lost', 'late']) {

@@ -5,7 +5,12 @@
   const EMOJI = { hit: '🟩', near: '🟨', miss: '⬜' };
 
   SS.games.code = {
-    how: 'Find the secret row of 5 sweets. The same sweet can be in it more than once. You get 6 tries.',
+    goal: s => 'Find the secret row of ' + s.open.slots + ' sweets. You get ' + s.tries + ' tries.',
+    steps: s => [
+      'Tap ' + s.open.slots + ' sweets to fill the row, then press Check.',
+      'Every sweet in your row gets a colour:\n{hit} right sweet, right spot\n{near} right sweet, wrong spot\n{miss} not in the secret row',
+      'Use the colours to make a better guess. The same sweet can be in the secret row more than once.'
+    ],
     winLine: s => 'Cracked it in ' + s.state.moves.length + ' of ' + s.tries + '.',
     failLine: 'Out of tries.',
     answerLabel: 'The code was',

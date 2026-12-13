@@ -1,16 +1,45 @@
-/* Sweet Stuff daily game: the page around the games (prize line, end panel, ticket, passport, preview controls). */
+/* Sweet Stuff daily game: the page around the games (how to play, prize line, end panel, ticket, passport, preview controls). */
 (function () {
   const SS = window.SS, U = SS.ui, $ = id => document.getElementById(id);
   let snap = null, off = null;
 
   const scoops = s => s.prizes + ' free ' + s.prize + (s.prizes === 1 ? '' : 's');
   const line = (host, cls, text) => { const p = U.el('p', cls, text); host.appendChild(p); return p; };
+  const val = (v, s) => (typeof v === 'function' ? v(s) : v);
+
+  /* ---------- how to play: one goal line, then numbered steps ----------
+     In a step, a new line starts a row of its own and {hit} draws that mark's coloured dot. */
+  const K_HOW = 'ss.how.v1'; // which games' steps the player folded away (this browser only)
+  const folded = () => { try { return JSON.parse(localStorage.getItem(K_HOW)) || {}; } catch (e) { return {}; } };
+  function howTo(s) {
+    const G = SS.games[s.game.id], list = $('steps');
+    $('goal').textContent = val(G.goal, s);
+    list.textContent = '';
+    val(G.steps, s).forEach(step => {
+      const li = U.el('li');
+      step.split('\n').forEach((row, i) => {
+        const span = U.el('span', i ? 'st-row' : '');
+        row.split(/(\{\w+\})/).forEach(part => {
+          if (/^\{\w+\}$/.test(part)) span.appendChild(U.el('i', 'lg-dot ' + part.slice(1, -1)));
+          else if (part) span.appendChild(document.createTextNode(part));
+        });
+        li.appendChild(span);
+      });
+      list.appendChild(li);
+    });
+    $('howto').dataset.how = s.game.id;
+    $('howto').open = !folded()[s.game.id];
+  }
+  $('howto').addEventListener('toggle', e => {
+    const d = e.currentTarget, f = folded();
+    if (!d.dataset.how || !!f[d.dataset.how] === !d.open) return;
+    if (d.open) delete f[d.dataset.how]; else f[d.dataset.how] = 1;
+    try { localStorage.setItem(K_HOW, JSON.stringify(f)); } catch (err) { /* private mode: not remembered */ }
+  });
 
   /* ---------- the words above the board ---------- */
   function head(s) {
-    const G = SS.games[s.game.id];
     $('gname').textContent = s.game.name;
-    $('how').textContent = typeof G.how === 'function' ? G.how(s) : G.how;
     document.title = s.game.name + ' | Sweet Stuff daily game';
 
     const prize = $('prize'), result = $('result');
@@ -95,7 +124,7 @@
     board.textContent = ''; pad.textContent = ''; end.textContent = '';
     pad.hidden = false; end.hidden = true;
     $('stage').className = 'stage g-' + s.game.id;
-    head(s); passport(s); controls(s);
+    head(s); howTo(s); passport(s); controls(s);
     off = SS.games[s.game.id].mount({
       board, pad,
       open: s.open, tries: s.tries, state: s.state, answer: s.answer,
@@ -110,11 +139,25 @@
   /* ---------- preview controls (not part of the real game) ---------- */
   function controls(s) {
     document.querySelectorAll('[data-game]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.game === s.game.id)));
+    $('pvPick').value = s.game.id;
     document.querySelectorAll('[data-phase]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.phase === s.phase)));
     $('pvWeek').setAttribute('aria-pressed', String(s.week.every(w => w.stamped) && s.stamps === 7 && $('pvWeek').dataset.on === '1'));
   }
-  Object.keys(SS.data.games).forEach(id => { const b = U.btn('', SS.data.games[id].name); b.dataset.game = id; $('pvGames').appendChild(b); });
-  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => SS.server.setPreview({ game: b.dataset.game }).then(s => { mount(s); scrollTo({ top: 0, behavior: 'auto' }); })));
+  // the bar that floats at the top: every game (buttons on a wide screen, a list on a narrow one) and "New puzzle"
+  const toTop = s => { mount(s); scrollTo({ top: 0, behavior: 'auto' }); };
+  const letGo = e => { if (e.detail > 0 || e.type === 'change') e.currentTarget.blur(); }; // so typing a guess next does not land on the bar
+  Object.keys(SS.data.games).forEach(id => {
+    const b = U.btn('', SS.data.games[id].name); b.dataset.game = id; $('pvGames').appendChild(b);
+    const o = U.el('option', '', SS.data.games[id].name); o.value = id; $('pvPick').appendChild(o);
+  });
+  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', e => { letGo(e); SS.server.setPreview({ game: b.dataset.game }).then(toTop); }));
+  $('pvPick').addEventListener('change', e => { letGo(e); SS.server.setPreview({ game: e.currentTarget.value }).then(toTop); });
+  $('pvNew').addEventListener('click', e => {
+    letGo(e);
+    const b = e.currentTarget;
+    b.classList.remove('spin'); b.offsetWidth; b.classList.add('spin');
+    SS.server.again().then(toTop);
+  });
   document.querySelectorAll('[data-phase]').forEach(b => b.addEventListener('click', () => SS.server.setPreview({ phase: b.dataset.phase }).then(s => { mount(s); if (s.phase === 'won' || s.phase === 'lost') scrollTo({ top: 0, behavior: U.reduce ? 'auto' : 'smooth' }); })));
   $('pvWeek').addEventListener('click', e => { const on = e.currentTarget.dataset.on !== '1'; e.currentTarget.dataset.on = on ? '1' : '0'; SS.server.setPreview({ week: on }).then(mount); });
   $('pvReset').addEventListener('click', () => SS.server.startOver().then(mount));

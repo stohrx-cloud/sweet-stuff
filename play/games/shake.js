@@ -6,7 +6,12 @@
   const same = (a, b) => a.every((v, i) => v === b[i]);
 
   SS.games.shake = {
-    how: s => 'Match the mystery shake. Choose how many pumps of each syrup go in, then mix it to see what you made. Every mix tells you how close you are. You get ' + s.tries + ' mixes.',
+    goal: 'Make a shake the same colour as the mystery shake.',
+    steps: s => [
+      'Press + and \u2212 to choose the pumps of each syrup, from 0 to ' + s.open.max + '.',
+      'Press Mix it to see the colour you made and how close it is. 100% is a perfect match.',
+      'Change the pumps and mix again. Your earlier mixes stay on the list so you can compare. You get ' + s.tries + ' mixes.'
+    ],
     winLine: s => { const n = s.state.moves.length; return n === 1 ? 'A perfect match on the first mix!' : 'A perfect match in ' + n + ' mixes.'; },
     failLine: 'Out of mixes.',
     answerLabel: 'The mystery shake was',

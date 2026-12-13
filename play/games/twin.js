@@ -3,7 +3,12 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.twin = {
-    how: s => 'Every treat has a twin hiding under the lids. Lift two at a time to find them. ' + s.tries + ' misses and the game is over.',
+    goal: s => 'Find all ' + s.open.cards / 2 + ' pairs of treats hiding under the lids.',
+    steps: s => [
+      'Tap a lid to see the treat under it, then tap a second lid.',
+      'Two of the same treat stay showing.',
+      'Two different treats get covered again, and that is a miss. Remember where they were. ' + s.tries + ' misses and the game is over.'
+    ],
     winLine: s => s.state.misses === 0 ? 'All 8 pairs without a miss!' : 'All 8 pairs with ' + s.state.misses + (s.state.misses === 1 ? ' miss.' : ' misses.'),
     failLine: 'Out of misses.',
     answerLabel: null, // the lids all lift

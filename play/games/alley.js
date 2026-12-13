@@ -3,7 +3,12 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.alley = {
-    how: s => 'Fly the rocket to Planet Scoop, one spot at a time. Cookie asteroids are hiding in the dark spots. The number on a spot is how many asteroids touch it. You have ' + s.tries + ' shields: every bump costs one.',
+    goal: 'Fly your rocket to Planet Scoop without bumping into the hidden cookie asteroids.',
+    steps: s => [
+      'Tap a spot beside your rocket to fly there. You go one spot at a time, in any direction.',
+      'The number on your spot counts the asteroids hiding in the spots that touch it. A 0 means every spot around you is safe.',
+      'Fly into an asteroid and you lose a shield. You have ' + s.tries + ' shields.'
+    ],
     winLine: s => { const left = s.tries - s.state.misses; return left === s.tries ? 'Landed on Planet Scoop without a bump!' : 'Landed on Planet Scoop with ' + left + (left === 1 ? ' shield left.' : ' shields left.'); },
     failLine: 'Out of shields.',
     answerLabel: null, // the asteroids all show on the map

@@ -3,7 +3,12 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.hop = {
-    how: 'Planet Scoop is hiding in one of these spots. Tap a spot to land your rocket. The number is how many hops away the planet is, in any direction. You get 5 hops.',
+    goal: s => 'Find Planet Scoop. It is hiding under one of the spots, and you get ' + s.tries + ' hops.',
+    steps: [
+      'Tap any spot to land your rocket on it.',
+      'A number shows up: that is how many spots away the planet is. Count sideways, up and down, or corner to corner. A 1 means the planet is right beside you.',
+      'Spots with a light ring are where the planet could be, going by your last hop. Land on the planet to win.'
+    ],
     winLine: s => s.state.moves.length === 1 ? 'Found it on the first hop!' : 'Found it in ' + s.state.moves.length + ' hops.',
     failLine: 'Out of hops.',
     answerLabel: null, // the map shows it

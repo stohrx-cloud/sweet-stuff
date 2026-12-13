@@ -3,7 +3,12 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.melt = {
-    how: s => 'Spell today\'s treat one letter at a time. Every wrong letter melts the scoop. ' + s.tries + ' misses and it is gone.',
+    goal: 'Spell the hidden treat before the scoop melts away.',
+    steps: s => [
+      'Read the clue, then tap a letter you think is in the treat.',
+      'A right letter fills in everywhere it belongs.',
+      'A wrong letter melts the scoop a little. ' + s.tries + ' wrong letters and it is gone.'
+    ],
     winLine: s => s.state.misses === 0 ? 'Saved the scoop without a single miss!' : 'Saved the scoop with ' + s.state.misses + (s.state.misses === 1 ? ' miss.' : ' misses.'),
     failLine: 'The scoop melted.',
     answerLabel: null, // the letters fill in on the board

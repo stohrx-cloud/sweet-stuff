@@ -1,5 +1,26 @@
 /* Sweet Stuff daily game. Sits on styles.css (colours, type, .btn). One motif again: everything you touch is a circle. */
 .play-page{min-height:100svh}
+/* ---------- the preview bar: floats at the top of the screen, over the page ---------- */
+.float{position:-webkit-sticky;position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:30;display:flex;align-items:center;gap:6px;
+  width:-webkit-max-content;width:max-content;max-width:calc(100% - 2 * var(--m));margin:calc(10px + env(safe-area-inset-top)) auto 0;padding:6px;border-radius:999px;
+  background:var(--ink);color:var(--pale);box-shadow:0 0 0 3px var(--bg),0 12px 28px rgba(152,0,10,.3)}
+.fl-tag{padding:0 6px 0 12px;font-size:15px;font-weight:600;opacity:.75}
+.fl-games{display:none;gap:2px}
+.fl-games button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:var(--pale);font:600 15px/1 var(--font);white-space:nowrap;cursor:pointer;transition:background-color .15s var(--ease)}
+.fl-games button:hover{background:rgba(255,240,243,.16)}
+.fl-games button[aria-pressed=true]{background:var(--pale);color:var(--ink)}
+.fl-pick{display:block;min-width:0}
+.fl-pick select{display:block;width:100%;height:44px;padding:0 40px 0 18px;border:0;border-radius:999px;-webkit-appearance:none;appearance:none;cursor:pointer;
+  background:var(--pale) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5' fill='none' stroke='%2398000a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 16px center/12px 8px no-repeat;
+  color:var(--ink);font:600 16px/1 var(--font)}
+.fl-new{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:var(--pale);color:var(--ink);font:600 15px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-new:active{transform:scale(.94)}
+.fl-new svg{flex:none}
+.fl-new.spin svg{animation:spin .5s var(--ease)}
+.fl-new-t{display:none;white-space:nowrap}
+@keyframes spin{to{transform:rotate(360deg)}}
+.float :focus-visible{outline:3px solid var(--near);outline-offset:2px}
+
 .pbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(12px + env(safe-area-inset-top)) var(--m) 0}
 .pbar .brand{display:block;padding:5px 0}
 .pbar .brand img{width:112px}
@@ -12,8 +33,18 @@
 
 /* ---------- words above the board ---------- */
 .intro h1{font-size:clamp(38px,10.5vw,56px);max-width:none}
-.how{margin-top:10px;font-size:17px;line-height:1.4;max-width:42ch}
-.prize{margin-top:12px;font-size:17px;line-height:1.4;max-width:42ch}
+.goal{margin-top:10px;font-size:19px;font-weight:700;line-height:1.3;max-width:36ch}
+.howto{margin-top:4px}
+.howto summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px;font-weight:600;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.howto summary::-webkit-details-marker{display:none}
+.howto summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s var(--ease)}
+.howto[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.steps{display:grid;gap:10px;margin:2px 0 0;padding:0;list-style:none;counter-reset:st;max-width:44ch}
+.steps li{position:relative;padding-left:38px;min-height:28px;font-size:17px;line-height:1.4;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--pale);font:700 15px/28px var(--font);text-align:center}
+.st-row{display:block;margin-top:5px}
+.steps .lg-dot{display:inline-block;vertical-align:-3px;margin-right:8px}
+.prize{margin-top:18px;font-size:17px;line-height:1.4;max-width:42ch}
 .prize b{font-weight:700}
 
 /* ---------- the stage: board, then the things you tap ---------- */
@@ -207,6 +238,19 @@
 .pv button[aria-pressed=true]{background:var(--ink);color:var(--pale)}
 
 /* ---------- bigger screens ---------- */
+/* a wide screen: the words on the left, the game beside them */
+@media (min-width:1000px) and (min-height:521px){
+  .play{max-width:1080px;display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);column-gap:64px;align-items:start}
+  .play > *{grid-column:1 / -1}
+  .play > .intro{grid-column:1}
+  .play > .stage{grid-column:2;margin-top:10px}
+}
+@media (min-width:1200px){
+  .fl-games{display:flex}
+  .fl-pick{display:none}
+  .fl-new{width:auto;height:40px;padding:0 16px 0 12px;margin-left:4px}
+  .fl-new-t{display:inline}
+}
 @media (min-width:700px){
   .play{--u:56px;--g:9px;padding-top:28px}
   .pbar .brand img{width:150px}
@@ -218,7 +262,10 @@
 @media (orientation:landscape) and (max-height:520px){
   .play{--u:40px;--g:5px;max-width:none}
   .stage{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px}
-  .how,.prize{max-width:none}
+  .goal,.steps,.prize{max-width:none}
+  .float{padding:4px}
+  .fl-pick select,.fl-new{height:40px}
+  .fl-new{width:40px}
   .sky{--c:40px;gap:5px;padding:12px}
   .cards{--k:62px;gap:8px}
   .melt-art{width:120px;height:136px}
@@ -230,6 +277,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after,.cup{transition:none}
-  .slot.pop,.row.won .slot,.cell.home,.end.fresh,.card.found img,.cell.rock img,.sky.bump{animation:none}
+  .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after,.cup,.howto summary::after,.fl-games button{transition:none}
+  .slot.pop,.row.won .slot,.cell.home,.end.fresh,.card.found img,.cell.rock img,.sky.bump,.fl-new.spin svg{animation:none}
 }
