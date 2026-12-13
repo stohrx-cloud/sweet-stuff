@@ -39,6 +39,17 @@ SS.ui = (function () {
     return { el: box, del, go };
   }
 
+  /* Enter checks and Backspace deletes, even right after tapping a letter (which leaves that key focused).
+     Left alone: Enter on Delete or Check themselves, and on any button outside the game. */
+  function keys2(e, o) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target && e.target.closest ? e.target : null;
+    if (e.key === 'Enter' && o.onEnter) {
+      if (t && (t.closest('.acts') || (t.closest('button, a, summary, input') && !t.closest('.stage')))) return;
+      e.preventDefault(); o.onEnter();
+    } else if (e.key === 'Backspace' && o.onBack) { e.preventDefault(); o.onBack(); }
+  }
+
   /* a letter keyboard; a real keyboard works too */
   function keyboard(onKey, opts) {
     const keys = {}, box = el('div', 'kb'), rank = { miss: 1, near: 2, hit: 3 };
@@ -50,8 +61,7 @@ SS.ui = (function () {
     const down = e => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (/^[a-zA-Z]$/.test(e.key)) onKey(e.key.toUpperCase());
-      else if (opts && opts.onEnter && e.key === 'Enter' && !(e.target && e.target.tagName === 'BUTTON')) opts.onEnter();
-      else if (opts && opts.onBack && e.key === 'Backspace') opts.onBack();
+      else keys2(e, opts || {});
     };
     document.addEventListener('keydown', down);
     return {
@@ -72,5 +82,5 @@ SS.ui = (function () {
     return api;
   }
 
-  return { reduce, el, btn, pic, doodle, wait, pause, grid, legend, actions, keyboard, meter };
+  return { reduce, el, btn, pic, doodle, wait, pause, grid, legend, actions, keyboard, keys2, meter };
 })();

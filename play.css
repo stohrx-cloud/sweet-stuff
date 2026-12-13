@@ -50,11 +50,10 @@
 .lg-dot.d1{background:#ff9f6b}.lg-dot.d2{background:#ffd65a}.lg-dot.d3{background:#9be3c4}.lg-dot.d4{background:#8fd0ff}
 
 /* the sweets you pick from */
-.palette{display:grid;grid-template-columns:repeat(4,56px);gap:8px}
+.palette{display:grid;grid-template-columns:repeat(5,56px);gap:8px}
 .sweet{width:56px;height:56px;border-radius:50%;border:0;padding:0;background:var(--pale);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease)}
 .sweet img{width:66%;height:66%;object-fit:contain;pointer-events:none}
 .sweet:active{transform:scale(.92)}
-.sweet.used{opacity:.3}
 .sweet.out{background:transparent;box-shadow:inset 0 0 0 2px var(--surface)}
 .sweet.out img{opacity:.4}
 .sweet:disabled{cursor:default}
@@ -101,6 +100,7 @@
 .m-scoop{position:absolute;left:50%;bottom:70px;width:112px;height:84px;margin-left:-56px;transform-origin:50% 94%;transform:scale(calc(1 - var(--melt) * .6));transition:transform .5s var(--ease),opacity .45s var(--ease)}
 .melt-art.gone .m-scoop{opacity:0;transform:scale(.25) translateY(40px)}
 .puddle{position:absolute;left:50%;bottom:0;width:128px;height:16px;margin-left:-64px;border-radius:50%;background:#f7a1b8;transform:scaleX(var(--melt));transition:transform .5s var(--ease)}
+.hint{font-size:17px;font-weight:600;text-align:center}
 .phrase{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;min-height:42px}
 .wordg{display:flex;gap:4px}
 .lt{width:28px;height:40px;border-bottom:3px solid var(--ink);display:grid;place-items:center;font:800 24px/1 var(--font)}
@@ -108,13 +108,14 @@
 
 /* ---------- Twin Scoops ---------- */
 .cards{--k:min(76px,calc((100vw - 2 * var(--m) - 30px) / 4));display:grid;grid-template-columns:repeat(4,var(--k));gap:10px}
-.card{width:var(--k);height:var(--k);border-radius:50%;border:0;padding:0;background:var(--ink);position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1;transition:transform .15s var(--ease)}
+.card{width:var(--k);height:var(--k);border-radius:50%;border:0;padding:0;background:var(--ink);position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1;transition:transform .15s var(--ease),background-color .2s var(--ease)}
+.card.up{background:var(--pale)}
 .card::after{content:"";position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;background:#b13a43;transition:opacity .2s var(--ease)}
 .card:active{transform:scale(.94)}
-.card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.7);transition:opacity .22s var(--ease),transform .25s var(--ease);pointer-events:none}
+.card img{position:absolute;left:-2%;top:-2%;width:104%;height:104%;object-fit:contain;opacity:0;transform:scale(.6) rotate(-14deg);transition:opacity .2s var(--ease),transform .3s var(--ease);pointer-events:none}
+.card.found img{animation:cheer .5s var(--ease)}
 .card.up img{opacity:1;transform:none}
 .card.up::after{opacity:0}
-.card.late{background:var(--pale)}
 .card.late img{opacity:.5}
 .card:disabled{cursor:default}
 
@@ -169,7 +170,6 @@
 @media (min-width:700px){
   .play{--u:56px;--g:9px;padding-top:28px}
   .pbar .brand img{width:150px}
-  .palette{grid-template-columns:repeat(8,56px)}
   .sky{--c:56px}
   .cards{--k:88px;gap:12px}
 }
@@ -185,11 +185,11 @@
   .m-cone{width:68px;height:68px;margin-left:-34px}
   .m-scoop{width:96px;height:72px;margin-left:-48px;bottom:60px}
   .key{height:44px}
-  .palette{grid-template-columns:repeat(4,52px)}
+  .palette{grid-template-columns:repeat(5,52px)}
   .sweet{width:52px;height:52px}
 }
 
 @media (prefers-reduced-motion:reduce){
   .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after{transition:none}
-  .slot.pop,.row.won .slot,.cell.home,.end.fresh{animation:none}
+  .slot.pop,.row.won .slot,.cell.home,.end.fresh,.card.found img{animation:none}
 }

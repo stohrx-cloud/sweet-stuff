@@ -32,16 +32,24 @@
   const shuffle = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
   const pickOf = (list, day, salt) => shuffle(list, rng('order:' + salt))[((dayNo(day) % list.length) + list.length) % list.length];
 
+  // right spot / wrong spot / not in it, counting repeats the way word games do
+  function markAll(guess, answer) {
+    const marks = guess.map(() => 'miss'), left = {};
+    guess.forEach((k, i) => { if (k === answer[i]) marks[i] = 'hit'; else left[answer[i]] = (left[answer[i]] || 0) + 1; });
+    guess.forEach((k, i) => { if (marks[i] !== 'hit' && left[k] > 0) { marks[i] = 'near'; left[k]--; } });
+    return marks;
+  }
+
   /* ---------- the five games: make a puzzle, say what the player may see, check a move ---------- */
   const G = {
     code: {
       tries: D.code.tries,
-      make: day => ({ code: shuffle(D.code.sweets.map(s => s.id), rng(day + ':code')).slice(0, D.code.slots) }),
+      make: day => { const ids = D.code.sweets.map(s => s.id), r = rng(day + ':code'), code = []; while (code.length < D.code.slots) code.push(ids[Math.floor(r() * ids.length)]); return { code }; }, // a sweet can repeat
       open: () => ({ slots: D.code.slots, sweets: D.code.sweets }),
       play(p, st, m) {
         const pick = m && m.pick, ids = D.code.sweets.map(s => s.id);
-        if (!Array.isArray(pick) || pick.length !== D.code.slots || new Set(pick).size !== pick.length || pick.some(k => ids.indexOf(k) < 0)) return { error: 'bad' };
-        const marks = pick.map((k, i) => k === p.code[i] ? 'hit' : p.code.indexOf(k) >= 0 ? 'near' : 'miss');
+        if (!Array.isArray(pick) || pick.length !== D.code.slots || pick.some(k => ids.indexOf(k) < 0)) return { error: 'bad' };
+        const marks = markAll(pick, p.code);
         const move = { pick: pick.slice(), marks };
         st.moves.push(move);
         st.solved = marks.every(x => x === 'hit');
@@ -58,9 +66,7 @@
       play(p, st, m) {
         const w = m && m.word;
         if (typeof w !== 'string' || !/^[A-Z]{5}$/.test(w)) return { error: 'bad' };
-        const marks = ['miss', 'miss', 'miss', 'miss', 'miss'], left = {};
-        for (let i = 0; i < 5; i++) { if (w[i] === p.word[i]) marks[i] = 'hit'; else left[p.word[i]] = (left[p.word[i]] || 0) + 1; }
-        for (let i = 0; i < 5; i++) { if (marks[i] !== 'hit' && left[w[i]] > 0) { marks[i] = 'near'; left[w[i]]--; } }
+        const marks = markAll(w.split(''), p.word.split(''));
         const move = { word: w, marks };
         st.moves.push(move);
         st.solved = w === p.word;
@@ -89,8 +95,8 @@
 
     melt: {
       tries: D.melt.misses,
-      make: day => ({ phrase: pickOf(D.melt.phrases, day, 'melt') }),
-      open: p => ({ pattern: p.phrase.replace(/[A-Z]/g, '_') }),
+      make: day => { const x = pickOf(D.melt.phrases, day, 'melt'); return { phrase: x.t, hint: x.h }; },
+      open: p => ({ pattern: p.phrase.replace(/[A-Z]/g, '_'), hint: p.hint }),
       play(p, st, m) {
         const L = m && m.letter;
         if (typeof L !== 'string' || !/^[A-Z]$/.test(L)) return { error: 'bad' };

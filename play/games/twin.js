@@ -3,7 +3,7 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.twin = {
-    how: 'Two of every flavour are hiding under the lids. Lift two at a time to find the twins. 10 misses and the game is over.',
+    how: s => 'Every scoop has a twin hiding under the lids. Lift two at a time to find them. ' + s.tries + ' misses and the game is over.',
     winLine: s => s.state.misses === 0 ? 'All 8 pairs without a miss!' : 'All 8 pairs with ' + s.state.misses + (s.state.misses === 1 ? ' miss.' : ' misses.'),
     failLine: 'Out of misses.',
     answerLabel: null, // the lids all lift
@@ -28,7 +28,7 @@
 
       function show(i, face, cls) {
         const b = cards[i];
-        if (!b.firstChild) b.appendChild(U.pic('assets/c/f-' + face + '-180.webp', 180, 180));
+        if (!b.firstChild) b.appendChild(U.pic('assets/d/s-' + face + '.webp', 400, 400));
         b.offsetWidth; // so the picture fades in from the lid
         b.classList.add('up'); if (cls) b.classList.add(cls);
         b.setAttribute('aria-label', 'Lid ' + (i + 1) + ': ' + names[face]);

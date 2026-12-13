@@ -3,7 +3,7 @@
   const SS = window.SS, U = SS.ui;
 
   SS.games.melt = {
-    how: 'Spell today\'s treat one letter at a time. Every wrong letter melts the scoop. 6 misses and it is gone.',
+    how: s => 'Spell today\'s treat one letter at a time. Every wrong letter melts the scoop. ' + s.tries + ' misses and it is gone.',
     winLine: s => s.state.misses === 0 ? 'Saved the scoop without a single miss!' : 'Saved the scoop with ' + s.state.misses + (s.state.misses === 1 ? ' miss.' : ' misses.'),
     failLine: 'The scoop melted.',
     answerLabel: null, // the letters fill in on the board
@@ -30,7 +30,9 @@
 
       const meter = U.meter('Misses left', max);
       const kb = U.keyboard(guess);
-      ctx.board.appendChild(art); ctx.board.appendChild(phrase);
+      ctx.board.appendChild(art);
+      if (ctx.open.hint) ctx.board.appendChild(U.el('p', 'hint', 'Clue: ' + ctx.open.hint));
+      ctx.board.appendChild(phrase);
       ctx.pad.appendChild(meter.el); ctx.pad.appendChild(kb.el);
 
       function paint() {

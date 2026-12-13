@@ -24,7 +24,7 @@ SS.data = {
     twin: { name: 'Twin Scoops', icon: 'sundae' }
   },
 
-  // Candy Code: 8 sweets, a secret row of 5, 6 tries. img = a drawing in assets/d.
+  // Candy Code: 10 sweets, a secret row of 5 where a sweet can repeat, 6 tries. img = a drawing in assets/d.
   code: {
     slots: 5, tries: 6,
     sweets: [
@@ -35,7 +35,9 @@ SS.data = {
       { id: 'donut', name: 'donut', img: 'donutPink', w: 311, h: 308 },
       { id: 'cookie', name: 'cookie', img: 'cookie', w: 319, h: 316 },
       { id: 'pop', name: 'popsicle', img: 'popsicle', w: 184, h: 334 },
-      { id: 'cherry', name: 'cherry', img: 'cherry', w: 249, h: 325 }
+      { id: 'cherry', name: 'cherry', img: 'cherry', w: 249, h: 325 },
+      { id: 'cotton', name: 'cotton candy', img: 'cotton', w: 260, h: 345 },
+      { id: 'cone', name: 'ice cream cone', img: 'softserve', w: 199, h: 361 }
     ]
   },
 
@@ -51,16 +53,24 @@ SS.data = {
   // Explorer Hop: a 6 by 6 map, 5 hops.
   hop: { size: 6, tries: 5 },
 
-  // Meltdown: guess the treat one letter at a time. 6 misses and the scoop is gone.
+  // Meltdown: guess the treat one letter at a time, with a clue. 8 misses and the scoop is gone.
   melt: {
-    misses: 6,
-    phrases: ['MOOSE TRACKS', 'COTTON CANDY', 'WAFFLE CONE', 'GUMMY BEARS', 'MINT CHIP', 'SOUR BELTS',
-      'JELLY BEANS', 'HOT CHOCOLATE', 'COOKIES AND CREAM', 'DEATH BY CHOCOLATE', 'PISTACHIO ALMOND',
-      'RAINBOW SPRINKLES', 'SUGAR CONE', 'DOUBLE SCOOP', 'LOLLIPOPS', 'GUMBALLS', 'ICE CREAM SANDWICH',
-      'POUTINE', 'BLAST OFF', 'STRAWBERRY']
+    misses: 8,
+    phrases: [
+      { t: 'MOOSE TRACKS', h: 'an ice cream flavour' }, { t: 'COTTON CANDY', h: 'a candy' },
+      { t: 'WAFFLE CONE', h: 'something to hold your scoop' }, { t: 'GUMMY BEARS', h: 'a candy' },
+      { t: 'MINT CHIP', h: 'an ice cream flavour' }, { t: 'SOUR BELTS', h: 'a candy' },
+      { t: 'JELLY BEANS', h: 'a candy' }, { t: 'HOT CHOCOLATE', h: 'a warm drink' },
+      { t: 'COOKIES AND CREAM', h: 'an ice cream flavour' }, { t: 'DEATH BY CHOCOLATE', h: 'an ice cream flavour' },
+      { t: 'PISTACHIO ALMOND', h: 'an ice cream flavour' }, { t: 'RAINBOW SPRINKLES', h: 'a topping' },
+      { t: 'SUGAR CONE', h: 'something to hold your scoop' }, { t: 'DOUBLE SCOOP', h: 'a way to order' },
+      { t: 'LOLLIPOPS', h: 'a candy' }, { t: 'GUMBALLS', h: 'a candy' },
+      { t: 'ICE CREAM SANDWICH', h: 'something on the menu' }, { t: 'POUTINE', h: 'something hot on the menu' },
+      { t: 'FRENCH FRIES', h: 'something hot on the menu' }, { t: 'STRAWBERRY', h: 'an ice cream flavour' }
+    ]
   },
 
-  // Twin Scoops: the 8 flavours on the site, two of each, 10 misses.
+  // Twin Scoops: the 8 flavours on the site as characters (assets/d/s-<id>.webp), two of each, 10 misses.
   twin: {
     misses: 10,
     flavours: [

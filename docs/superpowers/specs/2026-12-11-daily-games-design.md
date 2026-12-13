@@ -14,8 +14,9 @@ implementation plan, have not been rewritten yet; rewrite both before any server
   (it checks moves in the browser, so the answers are in the page: not for real prizes). The page
   only calls `SS.server.today()` and `SS.server.move()`, which is the seam the real server takes.
 - **Five games**, and the line-up changed. Mystery Scoop and Guess the Jar are out.
-  Candy Code (now 5 sweets from 8), Sweet Word (5-letter word), Explorer Hop (6 by 6 map, 5 hops),
-  Meltdown (spell the treat, 6 misses), Twin Scoops (8 flavour pairs, 10 misses).
+  Candy Code (a row of 5 from 10 sweets, repeats allowed), Sweet Word (5-letter word),
+  Explorer Hop (6 by 6 map, 5 hops), Meltdown (spell the treat, with a clue, 8 misses),
+  Twin Scoops (8 pairs of scoop characters with faces and props, 10 misses).
   Week: MON Candy Code, TUE Sweet Word, WED Explorer Hop, THU Meltdown, FRI Twin Scoops,
   SAT Candy Code, SUN Sweet Word.
 - **Prize:** one scoop of ice cream. **Default per day: 1**, until the owner sets it (from the

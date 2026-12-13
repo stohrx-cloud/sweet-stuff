@@ -10,7 +10,7 @@
   function head(s) {
     const G = SS.games[s.game.id];
     $('gname').textContent = s.game.name;
-    $('how').textContent = G.how;
+    $('how').textContent = typeof G.how === 'function' ? G.how(s) : G.how;
     document.title = s.game.name + ' | Sweet Stuff daily game';
 
     const prize = $('prize'), result = $('result');

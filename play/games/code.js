@@ -5,7 +5,7 @@
   const EMOJI = { hit: '🟩', near: '🟨', miss: '⬜' };
 
   SS.games.code = {
-    how: 'Find the secret row of 5 sweets. Every sweet in it is different. You get 6 tries.',
+    how: 'Find the secret row of 5 sweets. The same sweet can be in it more than once. You get 6 tries.',
     winLine: s => 'Cracked it in ' + s.state.moves.length + ' of ' + s.tries + '.',
     failLine: 'Out of tries.',
     answerLabel: 'The code was',
@@ -31,10 +31,13 @@
       const tray = U.el('div', 'palette');
       o.sweets.forEach(s => {
         const b = U.btn('sweet'); b.appendChild(face(s.id)); b.setAttribute('aria-label', 'Add ' + s.name);
-        b.addEventListener('click', () => { if (busy || over || cur.length >= N || cur.indexOf(s.id) >= 0) return; cur.push(s.id); paintCur(); });
+        b.addEventListener('click', () => { if (busy || over || cur.length >= N) return; cur.push(s.id); paintCur(); });
         pal[s.id] = b; tray.appendChild(b);
       });
-      const acts = U.actions(() => { if (busy || over || !cur.length) return; cur.pop(); paintCur(); }, check);
+      const back = () => { if (busy || over || !cur.length) return; cur.pop(); paintCur(); };
+      const acts = U.actions(back, check);
+      const down = e => U.keys2(e, { onEnter: check, onBack: back });
+      document.addEventListener('keydown', down);
       ctx.pad.appendChild(tray); ctx.pad.appendChild(acts.el);
 
       g.rows.forEach((row, t) => row.slots.forEach((b, i) => b.addEventListener('click', () => {
@@ -52,7 +55,7 @@
           b.disabled = !id;
           b.setAttribute('aria-label', id ? 'Spot ' + (i + 1) + ': ' + by[id].name + '. Tap to take it out.' : 'Spot ' + (i + 1) + ': empty');
         });
-        o.sweets.forEach(s => { pal[s.id].disabled = over || cur.indexOf(s.id) >= 0 || cur.length >= N; pal[s.id].classList.toggle('used', cur.indexOf(s.id) >= 0); });
+        o.sweets.forEach(s => { pal[s.id].disabled = over || cur.length >= N; });
         acts.del.disabled = over || !cur.length;
         acts.go.disabled = over || cur.length !== N;
       }
@@ -67,7 +70,7 @@
           if (animate) slots[i].classList.add('pop');
           slots[i].setAttribute('aria-label', 'Try ' + (t + 1) + ', spot ' + (i + 1) + ': ' + by[m.pick[i]].name + ', ' + WORDS[m.marks[i]]);
         }
-        m.pick.forEach((id, i) => { if (m.marks[i] === 'miss') pal[id].classList.add('out'); });
+        m.pick.forEach(id => { if (m.pick.every((k, i) => k !== id || m.marks[i] === 'miss')) pal[id].classList.add('out'); }); // every one of it missed: it is not in the code
       }
 
       function check() {
@@ -86,7 +89,7 @@
 
       ctx.state.moves.forEach((m, t) => { reveal(t, m, false); });
       paintCur();
-      return () => {};
+      return () => document.removeEventListener('keydown', down);
     }
   };
 })();
