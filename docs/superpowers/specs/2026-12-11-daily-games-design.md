@@ -4,6 +4,34 @@ Date: 2026-12-11. Status: written for the owner's review. Nothing is built yet.
 
 "The shop owner" below is the owner of Sweet Stuff. "STOHRX" is the agency that builds and hosts the site.
 
+## Update, 2026-12-12: answers received, and a front-end preview built
+
+These answers replace anything below that disagrees with them. The sections below, and the
+implementation plan, have not been rewritten yet; rewrite both before any server work starts.
+
+- **Front end first.** A look-and-feel preview is built with no server: `play.html`, `play.css` and
+  `play/`. `play/data.js` is the preset "database" and `play/server.js` stands in for the server
+  (it checks moves in the browser, so the answers are in the page: not for real prizes). The page
+  only calls `SS.server.today()` and `SS.server.move()`, which is the seam the real server takes.
+- **Five games**, and the line-up changed. Mystery Scoop and Guess the Jar are out.
+  Candy Code (now 5 sweets from 8), Sweet Word (5-letter word), Explorer Hop (6 by 6 map, 5 hops),
+  Meltdown (spell the treat, 6 misses), Twin Scoops (8 flavour pairs, 10 misses).
+  Week: MON Candy Code, TUE Sweet Word, WED Explorer Hop, THU Meltdown, FRI Twin Scoops,
+  SAT Candy Code, SUN Sweet Word.
+- **Prize:** one scoop of ice cream. **Default per day: 1**, until the owner sets it (from the
+  dashboard later; not being built yet).
+- **Draw: 3:00 pm every day.** Solving after 3:00 pm earns the stamp only.
+- **Voucher: good only on the day it was won.**
+- **Anyone can win.** No rollover of unclaimed scoops.
+- **No staff.** The owner checks vouchers himself, so the separate staff page and PIN can go.
+- **Show how many played today.** Flavours: whatever is on the site.
+- **Legal research is STOHRX's job** (no lawyer step planned). Findings so far, from the Ad
+  Standards code and guide (January 2026 edition): the code is mandatory, covers an advertiser's
+  own website and games, and bars food advertising "primarily directed" to under-13s unless the
+  food meets nutrition limits ice cream cannot meet. Relevant outs written into the guide: an
+  age screen, "promotional offers not redeemable by children under 13", on-premises material, and
+  brand advertising that does not picture a food product. Undecided: which of these the game uses.
+
 ## 1. Intent
 
 Sweet Stuff's site gets a daily game: one puzzle a day, the same for everyone, done in one to three

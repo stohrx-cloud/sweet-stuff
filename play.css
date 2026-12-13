@@ -1,0 +1,195 @@
+/* Sweet Stuff daily game. Sits on styles.css (colours, type, .btn). One motif again: everything you touch is a circle. */
+.play-page{min-height:100svh}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(12px + env(safe-area-inset-top)) var(--m) 0}
+.pbar .brand{display:block;padding:5px 0}
+.pbar .brand img{width:112px}
+.pbar .back{font-size:16px;font-weight:500;padding:11px 0;text-underline-offset:5px;text-decoration-thickness:1.5px}
+
+.play{--u:46px;--g:7px;--hit:#9be3c4;--near:#ffd65a;--no:#f6c9d3;
+  width:100%;max-width:600px;margin:0 auto;padding:14px var(--m) calc(56px + env(safe-area-inset-bottom));opacity:0;transition:opacity .2s var(--ease)}
+.play.ready{opacity:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- words above the board ---------- */
+.intro h1{font-size:clamp(38px,10.5vw,56px);max-width:none}
+.how{margin-top:10px;font-size:17px;line-height:1.4;max-width:42ch}
+.prize{margin-top:12px;font-size:17px;line-height:1.4;max-width:42ch}
+.prize b{font-weight:700}
+
+/* ---------- the stage: board, then the things you tap ---------- */
+.stage{margin-top:24px;display:grid;gap:20px;justify-items:center}
+.board{display:grid;gap:14px;justify-items:center;max-width:100%}
+.side{width:100%;display:grid;justify-items:center}
+.pad{width:100%;display:grid;gap:14px;justify-items:center}
+
+/* rows of round slots (Candy Code, Sweet Word) */
+.rows{display:grid;gap:var(--g)}
+.row{display:grid;grid-template-columns:repeat(5,var(--u));gap:var(--g)}
+.slot{width:var(--u);height:var(--u);border-radius:50%;border:3px solid transparent;background:var(--surface);padding:0;margin:0;display:grid;place-items:center;
+  font:800 calc(var(--u) * .46)/1 var(--font);color:var(--ink);-webkit-text-fill-color:currentColor;opacity:1;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}
+.slot img{width:70%;height:70%;object-fit:contain;pointer-events:none}
+.row.cur .slot{background:var(--pale)}
+.row.cur .slot.full{border-color:var(--ink);cursor:pointer}
+.slot.hit{background:var(--hit);border-color:var(--ink)}
+.slot.near{background:var(--near);border-style:dashed;border-color:var(--ink)}
+.slot.miss{background:var(--no);color:#b4636c;-webkit-text-fill-color:#b4636c}
+.slot.miss img{opacity:.4}
+.slot.pop{animation:pop .28s var(--ease)}
+.row.won .slot{animation:cheer .55s var(--ease) both}
+.row.won .slot:nth-child(2){animation-delay:.06s}.row.won .slot:nth-child(3){animation-delay:.12s}.row.won .slot:nth-child(4){animation-delay:.18s}.row.won .slot:nth-child(5){animation-delay:.24s}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:none}}
+@keyframes cheer{0%,100%{transform:none}45%{transform:translateY(-9px)}}
+
+/* what the marks mean */
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:15px;line-height:1.2}
+.lg{display:inline-flex;align-items:center;gap:7px}
+.lg-dot{width:18px;height:18px;border-radius:50%;border:2.5px solid transparent;background:var(--surface);flex:none}
+.lg-dot.hit{background:var(--hit);border-color:var(--ink)}
+.lg-dot.near{background:var(--near);border-style:dashed;border-color:var(--ink)}
+.lg-dot.miss{background:var(--no)}
+.lg-dot.d1{background:#ff9f6b}.lg-dot.d2{background:#ffd65a}.lg-dot.d3{background:#9be3c4}.lg-dot.d4{background:#8fd0ff}
+
+/* the sweets you pick from */
+.palette{display:grid;grid-template-columns:repeat(4,56px);gap:8px}
+.sweet{width:56px;height:56px;border-radius:50%;border:0;padding:0;background:var(--pale);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s var(--ease)}
+.sweet img{width:66%;height:66%;object-fit:contain;pointer-events:none}
+.sweet:active{transform:scale(.92)}
+.sweet.used{opacity:.3}
+.sweet.out{background:transparent;box-shadow:inset 0 0 0 2px var(--surface)}
+.sweet.out img{opacity:.4}
+.sweet:disabled{cursor:default}
+
+/* Delete + Check */
+.acts{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;width:100%;max-width:340px}
+.acts .btn{min-height:52px;padding:0 18px}
+.acts .btn:disabled{opacity:.4;cursor:default}
+
+/* letter keys */
+.kb{display:grid;gap:6px;width:100%;max-width:460px}
+.kb-row{display:flex;gap:5px;justify-content:center}
+.kb-row.r2{padding:0 5%}
+.kb-row.r3{padding:0 15%}
+.key{flex:1 1 0;min-width:0;height:50px;border-radius:12px;border:0;padding:0;background:var(--pale);color:var(--ink);-webkit-text-fill-color:currentColor;font:700 18px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.key:active{transform:scale(.94)}
+.key.hit{background:var(--hit)}
+.key.near{background:var(--near)}
+.key.miss{background:transparent;box-shadow:inset 0 0 0 2px var(--surface);color:#b4636c;-webkit-text-fill-color:#b4636c}
+.key:disabled{cursor:default;opacity:1}
+.g-melt .key:disabled:not(.hit):not(.miss){opacity:.5}
+
+/* tries left */
+.meter{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:600}
+.pips{display:flex;gap:5px}
+.pip{width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.pip.gone{background:var(--surface)}
+
+/* ---------- Explorer Hop: a red sky of round landing spots ---------- */
+.sky{--c:min(50px,calc((100vw - 2 * var(--m) - 58px) / 6));position:relative;display:grid;grid-template-columns:repeat(var(--n),var(--c));gap:6px;padding:14px;border-radius:30px;background:var(--ink)}
+.cell{width:var(--c);height:var(--c);border-radius:50%;border:0;padding:0;background:#b13a43;color:var(--ink);-webkit-text-fill-color:currentColor;opacity:1;font:800 20px/1 var(--font);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s var(--ease)}
+.cell:disabled{cursor:default}
+.cell.ring{box-shadow:inset 0 0 0 3px var(--pale)}
+.cell.d1{background:#ff9f6b}.cell.d2{background:#ffd65a}.cell.d3{background:#9be3c4}.cell.d4{background:#8fd0ff}
+.cell.home{background:var(--pale);animation:pop .3s var(--ease)}
+.cell.home img{width:84%;height:auto;pointer-events:none}
+.cell.missed{box-shadow:inset 0 0 0 3px var(--near)}
+.rocket{position:absolute;left:0;top:0;width:24px;height:auto;pointer-events:none;transition:transform .32s var(--ease);
+  filter:drop-shadow(1.5px 0 0 var(--pale)) drop-shadow(-1.5px 0 0 var(--pale)) drop-shadow(0 1.5px 0 var(--pale)) drop-shadow(0 -1.5px 0 var(--pale))}
+
+/* ---------- Meltdown ---------- */
+.melt-art{--melt:0;position:relative;width:140px;height:158px}
+.m-cone{position:absolute;left:50%;bottom:8px;width:80px;height:80px;margin-left:-40px}
+.m-scoop{position:absolute;left:50%;bottom:70px;width:112px;height:84px;margin-left:-56px;transform-origin:50% 94%;transform:scale(calc(1 - var(--melt) * .6));transition:transform .5s var(--ease),opacity .45s var(--ease)}
+.melt-art.gone .m-scoop{opacity:0;transform:scale(.25) translateY(40px)}
+.puddle{position:absolute;left:50%;bottom:0;width:128px;height:16px;margin-left:-64px;border-radius:50%;background:#f7a1b8;transform:scaleX(var(--melt));transition:transform .5s var(--ease)}
+.phrase{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px;min-height:42px}
+.wordg{display:flex;gap:4px}
+.lt{width:28px;height:40px;border-bottom:3px solid var(--ink);display:grid;place-items:center;font:800 24px/1 var(--font)}
+.lt.late{color:#b4636c}
+
+/* ---------- Twin Scoops ---------- */
+.cards{--k:min(76px,calc((100vw - 2 * var(--m) - 30px) / 4));display:grid;grid-template-columns:repeat(4,var(--k));gap:10px}
+.card{width:var(--k);height:var(--k);border-radius:50%;border:0;padding:0;background:var(--ink);position:relative;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:1;transition:transform .15s var(--ease)}
+.card::after{content:"";position:absolute;left:34%;top:34%;width:32%;height:32%;border-radius:50%;background:#b13a43;transition:opacity .2s var(--ease)}
+.card:active{transform:scale(.94)}
+.card img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(.7);transition:opacity .22s var(--ease),transform .25s var(--ease);pointer-events:none}
+.card.up img{opacity:1;transform:none}
+.card.up::after{opacity:0}
+.card.late{background:var(--pale)}
+.card.late img{opacity:.5}
+.card:disabled{cursor:default}
+
+/* ---------- when the game is over ---------- */
+.end{width:100%;max-width:460px;background:var(--pale);border-radius:26px;padding:24px 22px;display:grid;gap:12px;justify-items:start}
+.end h2{font-size:28px;line-height:1.1}
+.end p{font-size:17px;line-height:1.4}
+.end .end-label{font-weight:600;margin-bottom:-4px}
+.end .row{--u:42px}
+.end .btn{margin-top:6px;min-height:52px}
+.end.fresh{animation:rise .35s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ---------- after the draw ---------- */
+.result{margin-bottom:28px}
+.ticket{--n:13px;--stub:108px;position:relative;background:var(--ink);color:var(--pale);border-radius:26px;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--n) at 0 calc(100% - var(--stub)),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% calc(100% - var(--stub)),#0000 98%,#000) right/51% 100% no-repeat}
+.ticket::before{content:"";position:absolute;left:28px;right:28px;bottom:calc(var(--stub) - 2px);border-top:4px dotted var(--bg)}
+.t-top{padding:28px 26px 26px}
+.t-top h2{font-size:clamp(30px,8.6vw,42px);line-height:1.02}
+.t-top p{margin-top:10px;font-size:18px}
+.t-stub{height:var(--stub);padding:0 26px;display:flex;flex-direction:column;justify-content:center}
+.t-code{font-size:36px;font-weight:800;letter-spacing:.08em;line-height:1}
+.t-until{font-size:15px;margin-top:8px}
+.nope{background:var(--surface);border-radius:26px;padding:26px}
+.nope h2{font-size:clamp(30px,8.6vw,42px)}
+.nope p{margin-top:10px}
+
+/* ---------- passport ---------- */
+.passport{margin-top:64px}
+.passport h2{font-size:28px}
+.passport p{margin-top:8px;font-size:17px;line-height:1.4;max-width:42ch}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px;max-width:440px}
+.week li{display:grid;justify-items:center;gap:8px}
+.wk-d{font-size:14px;font-weight:600}
+.wk-disc{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.wk-disc img{width:60%;height:60%;object-fit:contain;opacity:.5}
+.week .today .wk-disc{box-shadow:0 0 0 3px var(--ink)}
+.week .stamped .wk-disc{background:var(--pale)}
+.week .stamped .wk-disc img{width:78%;height:78%;opacity:1;rotate:-10deg}
+
+/* ---------- preview controls ---------- */
+.pv{margin-top:64px;border:2px dashed var(--muted);border-radius:20px;padding:2px 18px 18px;font-size:16px}
+.pv summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.pv-h{margin-top:16px;font-weight:600}
+.pv-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pv button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px/1 var(--font);cursor:pointer}
+.pv button[aria-pressed=true]{background:var(--ink);color:var(--pale)}
+
+/* ---------- bigger screens ---------- */
+@media (min-width:700px){
+  .play{--u:56px;--g:9px;padding-top:28px}
+  .pbar .brand img{width:150px}
+  .palette{grid-template-columns:repeat(8,56px)}
+  .sky{--c:56px}
+  .cards{--k:88px;gap:12px}
+}
+
+/* ---------- a phone held sideways: board on the left, buttons on the right ---------- */
+@media (orientation:landscape) and (max-height:520px){
+  .play{--u:40px;--g:5px;max-width:none}
+  .stage{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:28px}
+  .how,.prize{max-width:none}
+  .sky{--c:40px;gap:5px;padding:12px}
+  .cards{--k:62px;gap:8px}
+  .melt-art{width:120px;height:136px}
+  .m-cone{width:68px;height:68px;margin-left:-34px}
+  .m-scoop{width:96px;height:72px;margin-left:-48px;bottom:60px}
+  .key{height:44px}
+  .palette{grid-template-columns:repeat(4,52px)}
+  .sweet{width:52px;height:52px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after{transition:none}
+  .slot.pop,.row.won .slot,.cell.home,.end.fresh{animation:none}
+}

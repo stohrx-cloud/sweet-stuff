@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sweet Stuff daily game</title>
+<meta name="description" content="A new little game from Sweet Stuff every day. Solve it before 3:00 pm to go in the draw for a free scoop of ice cream.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffe6ec">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="play.css?v=1">
+</head>
+<body class="play-page">
+
+<header class="pbar">
+  <a class="brand" href="index.html" aria-label="Sweet Stuff, home"><img src="assets/logo.webp" alt="Sweet Stuff" width="1200" height="377"></a>
+  <a class="back" href="index.html">Back to the shop</a>
+</header>
+
+<main class="play" id="top">
+  <div class="result" id="result" hidden></div>
+
+  <section class="intro" aria-labelledby="gname">
+    <h1 id="gname">Today's game</h1>
+    <p class="how" id="how"></p>
+    <p class="prize" id="prize"></p>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="board" id="board"></div>
+    <div class="side">
+      <div class="pad" id="pad"></div>
+      <div class="end" id="end" hidden></div>
+    </div>
+  </div>
+  <p class="vh" id="say" aria-live="polite"></p>
+
+  <section class="passport" aria-labelledby="pass-h">
+    <h2 id="pass-h">Explorer passport</h2>
+    <p id="pass-p"></p>
+    <ol class="week" id="week"></ol>
+  </section>
+
+  <details class="pv" open>
+    <summary>Preview controls</summary>
+    <p>These are only for looking around. The real game shows one game a day and has none of these buttons.</p>
+    <p class="pv-h">Game</p>
+    <div class="pv-row">
+      <button type="button" data-game="code">Candy Code</button>
+      <button type="button" data-game="word">Sweet Word</button>
+      <button type="button" data-game="hop">Explorer Hop</button>
+      <button type="button" data-game="melt">Meltdown</button>
+      <button type="button" data-game="twin">Twin Scoops</button>
+    </div>
+    <p class="pv-h">Time of day</p>
+    <div class="pv-row">
+      <button type="button" data-phase="open">Before 3 pm</button>
+      <button type="button" data-phase="won">3 pm: you won</button>
+      <button type="button" data-phase="lost">3 pm: not this time</button>
+      <button type="button" data-phase="late">Playing after 3 pm</button>
+    </div>
+    <p class="pv-h">Other</p>
+    <div class="pv-row">
+      <button type="button" id="pvReset">Start today over</button>
+      <button type="button" id="pvWeek" aria-pressed="false">Stamp the whole week</button>
+    </div>
+  </details>
+</main>
+
+<script src="play/data.js?v=1"></script>
+<script src="play/server.js?v=1"></script>
+<script src="play/ui.js?v=1"></script>
+<script src="play/games/code.js?v=1"></script>
+<script src="play/games/word.js?v=1"></script>
+<script src="play/games/hop.js?v=1"></script>
+<script src="play/games/melt.js?v=1"></script>
+<script src="play/games/twin.js?v=1"></script>
+<script src="play/shell.js?v=1"></script>
+</body>
+</html>
