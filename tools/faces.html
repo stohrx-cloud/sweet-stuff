@@ -71,5 +71,25 @@ F.cpbw = make('#f5a53f',
   `<path d="M26 96 C 14 6, 186 6, 174 96" fill="none" stroke="#2f9fe0" stroke-width="10"/><rect x="10" y="80" width="26" height="42" rx="12" fill="#4fc3f7"/><rect x="164" y="80" width="26" height="42" rx="12" fill="#4fc3f7"/>`);
 
 for (const [id, svg] of Object.entries(F)) document.body.insertAdjacentHTML('beforeend', `<svg class="f" id="s-${id}" viewBox="0 0 200 200">${svg}</svg>`);
+
+// ---------- layers: any scoop character can be stacked from these (Who Took the Cherry?, Odd Scoop Out) ----------
+// assets/d/l-<id>.webp, all the same size, drawn on top of each other: base, sprinkles, face, stache, eyewear, headwear
+const SPRK = ['#ff4f8b', '#ffd23f', '#2f9fe0', '#3fbf5f', '#8f5bff', '#ff8a1f'];
+const sprk = pts => pts.map(([x, y, r], i) => `<rect x="${x - 7}" y="${y - 3}" width="14" height="6" rx="3" fill="${SPRK[i % SPRK.length]}" stroke="none" transform="rotate(${r} ${x} ${y})"/>`).join('');
+const L = {};
+const baseOf = fill => G(cone + head(fill) + shine(58, 66));
+L['base-straw'] = baseOf('#f79bb5');
+L['base-mint'] = baseOf('#9fe3c6');
+L['base-choc'] = baseOf('#a9683f');
+L['base-van'] = baseOf('#fff1cf');
+L.face = G(eyes() + cheeks() + smile());
+L.sprinkles = G(sprk([[46, 96, 20], [152, 98, -30], [64, 62, 40], [136, 60, -25], [100, 54, 80], [44, 112, -10], [156, 114, 15], [90, 70, 10], [116, 72, -50], [100, 118, 0]]));
+L.stache = G(`<path d="M100 104 C 90 94, 70 96, 60 110 C 72 118, 92 116, 100 108 C 108 116, 128 118, 140 110 C 130 96, 110 94, 100 104 Z" fill="#3a2a24" stroke="#3a2a24" stroke-width="3"/>`);
+L.glasses = G(`<circle cx="78" cy="88" r="19" fill="#fff" fill-opacity=".55" stroke-width="5.5"/><circle cx="122" cy="88" r="19" fill="#fff" fill-opacity=".55" stroke-width="5.5"/><path d="M97 86 L103 86 M59 84 L42 78 M141 84 L158 78" fill="none" stroke-width="5.5"/>` + eye(78, 89, 5.5) + eye(122, 89, 5.5));
+L.shades = G(`<path d="M54 78 L98 78 L94 98 Q78 106 60 98 Z" fill="#17121c" stroke="#17121c"/><path d="M102 78 L146 78 L140 98 Q122 106 106 98 Z" fill="#17121c" stroke="#17121c"/><path d="M96 80 L104 80 M54 80 L38 74 M146 80 L162 74" fill="none" stroke="#17121c" stroke-width="6"/><path d="M64 84 L74 84 M112 84 L122 84" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>`);
+L['hat-top'] = G(`<path d="M74 56 L78 12 L122 12 L126 56 Z" fill="#3b2a4a"/><path d="M76 42 L124 42" fill="none" stroke="#ffd23f" stroke-width="8"/><path d="M56 58 L144 58" fill="none" stroke="#3b2a4a" stroke-width="12"/>`);
+L['hat-party'] = G(`<path d="M100 14 L70 58 L130 58 Z" fill="#b388ff"/><path d="M89 32 L111 32 M81 45 L119 45" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="100" cy="15" r="9" fill="#ffd23f"/>`);
+L['hat-bow'] = G(`<path d="M100 44 L134 26 L132 62 Z" fill="#e23c5c"/><path d="M100 44 L66 26 L68 62 Z" fill="#e23c5c"/><circle cx="100" cy="44" r="10" fill="#ff8fa8"/>`);
+for (const [id, svg] of Object.entries(L)) document.body.insertAdjacentHTML('beforeend', `<svg class="f" id="l-${id}" viewBox="0 0 200 200">${svg}</svg>`);
 </script>
 </body></html>

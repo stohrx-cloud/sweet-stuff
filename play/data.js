@@ -13,15 +13,20 @@ SS.data = {
   // Made-up numbers so the page looks lived-in. The real ones come from the server.
   sample: { played: 47, solved: 31 },
 
-  // Which game runs on which weekday. 0 = Sunday.
-  schedule: ['word', 'code', 'word', 'hop', 'melt', 'twin', 'code'],
+  // The ten games take turns, one a day, in this order, then start again.
+  rotation: ['code', 'cherry', 'hop', 'scale', 'twin', 'word', 'alley', 'melt', 'shake', 'odd'],
 
   games: {
-    code: { name: 'Candy Code', icon: 'candy' },
-    word: { name: 'Sweet Word', icon: 'lollipop' },
-    hop:  { name: 'Explorer Hop', icon: 'rocket' },
-    melt: { name: 'Meltdown', icon: 'softserve' },
-    twin: { name: 'Twin Scoops', icon: 'sundae' }
+    code:   { name: 'Candy Code', icon: 'candy' },
+    word:   { name: 'Sweet Word', icon: 'lollipop' },
+    hop:    { name: 'Explorer Hop', icon: 'rocket' },
+    melt:   { name: 'Meltdown', icon: 'softserve' },
+    twin:   { name: 'Twin Scoops', icon: 'sundae' },
+    scale:  { name: 'The Heavy Gumdrop', icon: 'gumdropOrange' },
+    cherry: { name: 'Who Took the Cherry?', icon: 'cherry' },
+    alley:  { name: 'Asteroid Alley', icon: 'planet' },
+    shake:  { name: 'Mystery Shake', icon: 'shake' },
+    odd:    { name: 'Odd Scoop Out', icon: 'cone' }
   },
 
   // Candy Code: 10 sweets, a secret row of 5 where a sweet can repeat, 6 tries. img = a drawing in assets/d.
@@ -83,5 +88,62 @@ SS.data = {
       { id: 'dbc', name: 'Death by Chocolate' },
       { id: 'van', name: 'Vanilla' }
     ]
-  }
+  },
+
+  // The Heavy Gumdrop: 9 gumdrops, one heavier, 3 goes on the scale, then one pick.
+  scale: { count: 9, weighs: 3, perPan: 4 },
+
+  // Scoop characters are stacked from these parts (assets/d/l-*.webp).
+  looks: { colour: ['straw', 'mint', 'choc', 'van'], head: ['none', 'top', 'party', 'bow'], eyes: ['none', 'glasses', 'shades'] },
+  colourNames: { straw: 'pink', mint: 'green', choc: 'brown', van: 'cream' },
+
+  // Who Took the Cherry?: 16 scoops, 5 questions, one accusation.
+  // A question is true when the thief's part equals `is`, or (with `not`) is anything but that.
+  cherry: {
+    count: 16, questions: 5,
+    asks: [
+      { id: 'pink', text: 'pink?', key: 'colour', is: 'straw' },
+      { id: 'green', text: 'green?', key: 'colour', is: 'mint' },
+      { id: 'brown', text: 'brown?', key: 'colour', is: 'choc' },
+      { id: 'cream', text: 'cream?', key: 'colour', is: 'van' },
+      { id: 'head', text: 'wearing something on its head?', key: 'head', not: 'none' },
+      { id: 'top', text: 'in a top hat?', key: 'head', is: 'top' },
+      { id: 'party', text: 'in a party hat?', key: 'head', is: 'party' },
+      { id: 'bow', text: 'wearing a bow?', key: 'head', is: 'bow' },
+      { id: 'glasses', text: 'wearing round glasses?', key: 'eyes', is: 'glasses' },
+      { id: 'shades', text: 'wearing sunglasses?', key: 'eyes', is: 'shades' },
+      { id: 'stache', text: 'wearing a moustache?', key: 'stache', is: true },
+      { id: 'sprinkles', text: 'covered in sprinkles?', key: 'sprinkles', is: true }
+    ]
+  },
+
+  // Asteroid Alley: a 6 by 6 field, 8 cookie asteroids, 3 shields.
+  alley: { w: 6, h: 6, rocks: 8, shields: 3 },
+
+  // Mystery Shake: 0 to 3 pumps of each syrup, 6 tries.
+  shake: {
+    max: 3, tries: 6,
+    base: [255, 250, 240], baseWeight: 2,
+    brown: [150, 88, 54], brownWeight: 2.5, // one pump of each of the three makes this much chocolate
+    syrups: [
+      { id: 'straw', name: 'Strawberry', rgb: [255, 70, 140] },
+      { id: 'blue', name: 'Blueberry', rgb: [40, 170, 255] },
+      { id: 'banana', name: 'Banana', rgb: [255, 225, 50] }
+    ]
+  },
+
+  // Odd Scoop Out: 25 scoops in 4 look-alike groups, one of them slightly wrong, 3 taps.
+  odd: { size: 5, kinds: 4, tries: 3 }
 };
+
+// How syrups blend into a shake colour. The page uses it to show your shake; the server uses it to judge.
+SS.mixShake = function (p) {
+  const S = SS.data.shake, k = Math.min.apply(null, p), rgb = [0, 1, 2].map(c => {
+    let sum = S.baseWeight * Math.log(S.base[c]) + S.brownWeight * k * Math.log(S.brown[c]), w = S.baseWeight + S.brownWeight * k;
+    S.syrups.forEach((s, i) => { sum += (p[i] - k) * Math.log(s.rgb[c]); w += p[i] - k; });
+    return Math.round(Math.exp(sum / w));
+  });
+  return { rgb, hex: '#' + rgb.map(v => ('0' + v.toString(16)).slice(-2)).join('') };
+};
+// Does a scoop character fit a question?
+SS.fits = function (who, ask) { return ask.not !== undefined ? who[ask.key] !== ask.not : who[ask.key] === ask.is; };

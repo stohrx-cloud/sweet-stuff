@@ -140,9 +140,157 @@
     }
   };
 
+  // a scoop character with random parts
+  function randomLook(r) {
+    const L = D.looks, one = a => a[Math.floor(r() * a.length)];
+    return { colour: one(L.colour), head: r() < .4 ? 'none' : one(L.head.slice(1)), eyes: r() < .45 ? 'none' : one(L.eyes.slice(1)), stache: r() < .35, sprinkles: r() < .45 };
+  }
+  const lookKey = a => [a.colour, a.head, a.eyes, a.stache, a.sprinkles].join('|');
+
+  Object.assign(G, {
+    scale: {
+      tries: D.scale.weighs,
+      make: day => ({ heavy: Math.floor(rng(day + ':scale')() * D.scale.count) }),
+      open: () => ({ count: D.scale.count, perPan: D.scale.perPan }),
+      play(p, st, m) {
+        const n = D.scale.count, good = a => Array.isArray(a) && a.every(i => Number.isInteger(i) && i >= 0 && i < n);
+        let move;
+        if (m && m.pick !== undefined) {
+          if (!Number.isInteger(m.pick) || m.pick < 0 || m.pick >= n) return { error: 'bad' };
+          move = { pick: m.pick, right: m.pick === p.heavy };
+          st.solved = move.right; st.done = true;
+        } else {
+          const l = m && m.l, r = m && m.r;
+          if (st.moves.length >= this.tries) return { error: 'used' };
+          if (!good(l) || !good(r) || !l.length || l.length !== r.length || l.length > D.scale.perPan || new Set(l.concat(r)).size !== l.length * 2) return { error: 'bad' };
+          move = { l: l.slice(), r: r.slice(), tip: l.indexOf(p.heavy) >= 0 ? 'left' : r.indexOf(p.heavy) >= 0 ? 'right' : 'even' };
+        }
+        st.moves.push(move);
+        return { move };
+      },
+      answer: p => p.heavy
+    },
+
+    cherry: {
+      tries: D.cherry.questions,
+      make: day => {
+        const r = rng(day + ':cherry'), people = [], seen = {};
+        while (people.length < D.cherry.count) { const a = randomLook(r); if (!seen[lookKey(a)]) { seen[lookKey(a)] = 1; people.push(a); } }
+        return { people, thief: Math.floor(r() * people.length) };
+      },
+      open: p => ({ people: p.people, asks: D.cherry.asks }),
+      play(p, st, m) {
+        let move;
+        if (m && m.accuse !== undefined) {
+          if (!Number.isInteger(m.accuse) || m.accuse < 0 || m.accuse >= p.people.length) return { error: 'bad' };
+          move = { accuse: m.accuse, right: m.accuse === p.thief };
+          st.solved = move.right; st.done = true;
+        } else {
+          const ask = D.cherry.asks.filter(a => a.id === (m && m.ask))[0];
+          if (!ask) return { error: 'bad' };
+          if (st.moves.length >= this.tries || st.moves.some(o => o.ask === ask.id)) return { error: 'used' };
+          move = { ask: ask.id, yes: SS.fits(p.people[p.thief], ask) };
+        }
+        st.moves.push(move);
+        return { move };
+      },
+      answer: p => p.thief
+    },
+
+    alley: {
+      tries: D.alley.shields,
+      make: day => {
+        const A = D.alley, near = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) <= 1;
+        for (let k = 0; ; k++) {
+          const r = rng(day + ':alley:' + k), start = { x: Math.floor(r() * A.w), y: A.h - 1 }, goal = { x: Math.floor(r() * A.w), y: 0 };
+          const free = [];
+          for (let y = 0; y < A.h; y++) for (let x = 0; x < A.w; x++) { const c = { x, y }; if (!near(c, start) && !(x === goal.x && y === goal.y)) free.push(c); }
+          const rocks = shuffle(free, r).slice(0, A.rocks), isRock = (x, y) => rocks.some(o => o.x === x && o.y === y);
+          // keep only fields with a clear way through
+          const seen = {}, todo = [start]; seen[start.x + ',' + start.y] = 1;
+          let ok = false;
+          while (todo.length && !ok) {
+            const c = todo.shift();
+            for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+              const x = c.x + dx, y = c.y + dy;
+              if (x < 0 || y < 0 || x >= A.w || y >= A.h || seen[x + ',' + y] || isRock(x, y)) continue;
+              seen[x + ',' + y] = 1; if (x === goal.x && y === goal.y) ok = true; todo.push({ x, y });
+            }
+          }
+          if (ok) return { start, goal, rocks };
+        }
+      },
+      open: p => ({ w: D.alley.w, h: D.alley.h, start: p.start, goal: p.goal }),
+      count: (p, x, y) => p.rocks.filter(o => Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) === 1).length,
+      play(p, st, m) {
+        const A = D.alley, x = m && m.x, y = m && m.y, pos = st.pos || p.start;
+        if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= A.w || y >= A.h) return { error: 'bad' };
+        if (Math.max(Math.abs(x - pos.x), Math.abs(y - pos.y)) !== 1) return { error: 'far' };
+        if (st.moves.some(o => o.hit && o.x === x && o.y === y)) return { error: 'used' };
+        let move;
+        if (p.rocks.some(o => o.x === x && o.y === y)) { st.misses = (st.misses || 0) + 1; move = { x, y, hit: true }; }
+        else { st.pos = { x, y }; move = { x, y, n: this.count(p, x, y) }; }
+        st.moves.push(move);
+        st.solved = !move.hit && x === p.goal.x && y === p.goal.y;
+        st.done = st.solved || (st.misses || 0) >= this.tries;
+        return { move };
+      },
+      answer: p => p.rocks
+    },
+
+    shake: {
+      tries: D.shake.tries,
+      make: day => { const r = rng(day + ':shake'); let p; do { p = D.shake.syrups.map(() => Math.floor(r() * (D.shake.max + 1))); } while (p.reduce((a, b) => a + b, 0) < 2); return { p }; },
+      open: p => ({ syrups: D.shake.syrups, max: D.shake.max, target: SS.mixShake(p.p).hex }),
+      play(p, st, m) {
+        const q = m && m.p;
+        if (!Array.isArray(q) || q.length !== p.p.length || q.some(v => !Number.isInteger(v) || v < 0 || v > D.shake.max)) return { error: 'bad' };
+        const a = SS.mixShake(q), b = SS.mixShake(p.p), exact = q.every((v, i) => v === p.p[i]);
+        const far = Math.sqrt(a.rgb.reduce((s, v, i) => s + (v - b.rgb[i]) * (v - b.rgb[i]), 0));
+        const move = { p: q.slice(), hex: a.hex, pct: exact ? 100 : Math.max(0, Math.min(99, Math.round(100 - far / 2.2))) };
+        st.moves.push(move);
+        st.solved = exact;
+        st.done = st.solved || st.moves.length >= this.tries;
+        return { move };
+      },
+      answer: p => p.p
+    },
+
+    odd: {
+      tries: D.odd.tries,
+      make: day => {
+        const r = rng(day + ':odd'), O = D.odd, kinds = [], flavours = shuffle(D.looks.colour, r);
+        // every group has its own flavour, so the groups are easy to tell apart
+        while (kinds.length < O.kinds) { const a = randomLook(r); a.colour = flavours[kinds.length % flavours.length]; kinds.push(a); }
+        // the odd one: a copy of one kind with a single part changed (never the flavour)
+        const odd = Object.assign({}, kinds[Math.floor(r() * kinds.length)]);
+        const key = ['head', 'eyes', 'stache', 'sprinkles'][Math.floor(r() * 4)];
+        if (key === 'stache' || key === 'sprinkles') odd[key] = !odd[key];
+        else { const others = D.looks[key].filter(v => v !== odd[key]); odd[key] = others[Math.floor(r() * others.length)]; }
+        const total = O.size * O.size, crowd = [];
+        for (let i = 0; i < total - 1; i++) crowd.push(kinds[i % kinds.length]);
+        const people = shuffle(crowd.concat([odd]), r);
+        return { people, odd: people.indexOf(odd) };
+      },
+      open: p => ({ size: D.odd.size, people: p.people }),
+      play(p, st, m) {
+        const i = m && m.i;
+        if (!Number.isInteger(i) || i < 0 || i >= p.people.length) return { error: 'bad' };
+        if (st.moves.some(o => o.i === i)) return { error: 'used' };
+        const move = { i, right: i === p.odd };
+        st.moves.push(move);
+        if (!move.right) st.misses = (st.misses || 0) + 1;
+        st.solved = move.right;
+        st.done = st.solved || st.moves.length >= this.tries;
+        return { move };
+      },
+      answer: p => p.odd
+    }
+  });
+
   /* ---------- today's play ---------- */
   const preview = () => Object.assign({ game: null, phase: 'open', week: false }, get(K_PREVIEW, {}));
-  const gameFor = day => D.schedule[dow(day)];
+  const gameFor = day => D.rotation[((dayNo(day) % D.rotation.length) + D.rotation.length) % D.rotation.length];
   const blank = () => ({ moves: [], done: false, solved: false, misses: 0, entered: false });
   function load(day, gid) { const all = get(K_PLAY, {}); return all[day + ':' + gid] || blank(); }
   function save(day, gid, st) {

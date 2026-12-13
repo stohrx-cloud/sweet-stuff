@@ -11,6 +11,26 @@ SS.ui = (function () {
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));   // skipped when motion is reduced
   const pause = ms => new Promise(r => setTimeout(r, ms));               // always waits (time to look at something)
 
+  /* a scoop character stacked from its parts: base colour, sprinkles, face, eyewear, moustache, headwear */
+  function scoop(a) {
+    const box = el('span', 'sc'), add = n => box.appendChild(pic('assets/d/l-' + n + '.webp', 256, 256));
+    add('base-' + a.colour);
+    if (a.sprinkles) add('sprinkles');
+    add('face');
+    if (a.eyes !== 'none') add(a.eyes);
+    if (a.stache) add('stache');
+    if (a.head !== 'none') add(a.head === 'bow' ? 'hat-bow' : 'hat-' + a.head);
+    return box;
+  }
+  function scoopName(a) {
+    const N = SS.data.colourNames, bits = [];
+    if (a.head !== 'none') bits.push({ top: 'a top hat', party: 'a party hat', bow: 'a bow' }[a.head]);
+    if (a.eyes !== 'none') bits.push(a.eyes === 'glasses' ? 'round glasses' : 'sunglasses');
+    if (a.stache) bits.push('a moustache');
+    if (a.sprinkles) bits.push('sprinkles');
+    return N[a.colour] + ' scoop' + (bits.length ? ' with ' + bits.join(', ') : '');
+  }
+
   /* rows of round slots: Candy Code and Sweet Word */
   function grid(tries, n) {
     const box = el('div', 'rows'), rows = [];
@@ -82,5 +102,5 @@ SS.ui = (function () {
     return api;
   }
 
-  return { reduce, el, btn, pic, doodle, wait, pause, grid, legend, actions, keyboard, keys2, meter };
+  return { reduce, el, btn, pic, doodle, wait, pause, grid, legend, actions, keyboard, keys2, meter, scoop, scoopName };
 })();

@@ -119,6 +119,87 @@
 .card.late img{opacity:.5}
 .card:disabled{cursor:default}
 
+/* ---------- scoop characters, stacked from their parts ---------- */
+.sc{position:absolute;left:-2%;top:-2%;width:104%;height:104%;display:block;pointer-events:none}
+.sc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
+.people{--k:min(76px,calc((100vw - 2 * var(--m) - 24px) / 4));display:grid;grid-template-columns:repeat(var(--n),var(--k));gap:8px}
+.people.five{--k:min(64px,calc((100vw - 2 * var(--m) - 24px) / 5));gap:6px}
+.who{width:var(--k);height:var(--k);border-radius:50%;border:3px solid transparent;padding:0;background:var(--pale);position:relative;overflow:hidden;cursor:pointer;opacity:1;-webkit-tap-highlight-color:transparent;transition:opacity .25s var(--ease),transform .15s var(--ease)}
+.who:active{transform:scale(.94)}
+.who:disabled{cursor:default}
+.who.sel{border-color:var(--ink)}
+.who.out,.who.miss{opacity:.25}
+.who.hit{background:var(--hit);border-color:var(--ink)}
+.who.wrong{background:var(--near);border-style:dashed;border-color:var(--ink)}
+.who .took{position:absolute;right:0;top:0;width:40%;height:auto;animation:pop .3s var(--ease)}
+
+/* ---------- Who Took the Cherry?: the questions ---------- */
+.asks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:480px}
+.ask{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--pale);color:var(--ink);-webkit-text-fill-color:currentColor;font:600 16px/1.15 var(--font);cursor:pointer;opacity:1;-webkit-tap-highlight-color:transparent}
+.ask:active{transform:scale(.96)}
+.ask:disabled{cursor:default}
+.ask.yes{background:var(--hit)}
+.ask.no{background:transparent;box-shadow:inset 0 0 0 2px var(--surface)}
+.ask.spent{opacity:.4}
+.btn.wide{width:100%;max-width:340px;min-height:52px}
+.pad .btn:disabled{opacity:.4;cursor:default}
+
+/* ---------- The Heavy Gumdrop: a scale with two buckets ---------- */
+.scale{--tip:0deg;position:relative;width:min(330px,100%);height:200px}
+.post{position:absolute;left:50%;top:22px;width:8px;height:160px;margin-left:-4px;border-radius:4px;background:var(--ink)}
+.stand{position:absolute;left:50%;bottom:4px;width:104px;height:18px;margin-left:-52px;border-radius:50%;background:var(--ink)}
+.beam{position:absolute;left:16%;right:16%;top:22px;height:8px;border-radius:4px;background:var(--ink);transform:rotate(var(--tip));transition:transform .55s var(--ease)}
+.beam::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink)}
+/* a bucket hanging from each end: ::before is its handle, ::after the bucket itself */
+.pan{position:absolute;top:4px;width:96px;min-height:136px;margin-left:-48px;padding:38px 0 8px;box-sizing:border-box;transform:rotate(calc(var(--tip) * -1));transform-origin:50% 0;transition:transform .55s var(--ease);
+  display:grid;grid-template-columns:repeat(2,40px);gap:2px 4px;justify-content:center;align-content:end}
+.pan::before{content:"";position:absolute;left:10px;right:10px;top:0;height:34px;border:4px solid var(--ink);border-bottom:0;border-radius:38px 38px 0 0}
+.pan::after{content:"";position:absolute;left:0;right:0;top:32px;bottom:0;border:4px solid var(--ink);border-radius:8px 8px 24px 24px;background:var(--pale);z-index:-1}
+.pan-l{left:0}.pan-r{left:100%}
+.tray{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:86px;align-content:start;width:100%}
+.gd{width:40px;height:40px;border-radius:50%;border:0;padding:0;background:none;position:relative;cursor:pointer;opacity:1;-webkit-tap-highlight-color:transparent}
+.gd img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gd-n{position:absolute;left:0;right:0;top:15px;text-align:center;font:800 15px/1 var(--font);color:var(--ink);-webkit-text-fill-color:var(--ink);pointer-events:none}
+.gd:active{transform:scale(.9)}
+.gd:disabled{cursor:default}
+.gd.sel{box-shadow:0 0 0 3px var(--ink)}
+.gd.heavy{background:var(--hit);box-shadow:0 0 0 3px var(--ink);animation:pop .3s var(--ease)}
+.gd.wrong{background:var(--near);box-shadow:0 0 0 3px var(--muted)}
+.hint{min-height:24px}
+.wlog{width:100%;max-width:340px;padding-left:22px;font-size:16px;line-height:1.35;list-style:decimal;display:grid;gap:4px}
+.g-scale .acts{grid-template-columns:1fr 1fr}
+.g-scale .acts .btn{padding:0 10px;font-size:16px;line-height:1.1}
+
+/* ---------- Asteroid Alley (on the same red sky as Explorer Hop) ---------- */
+.cell.n0{background:var(--pale)}.cell.n1{background:#ffd65a}.cell.n2{background:#ff9f6b}.cell.n3{background:#ff7fa0}
+.lg-dot.n0{background:var(--pale);border-color:var(--surface)}.lg-dot.n1{background:#ffd65a}.lg-dot.n2{background:#ff9f6b}.lg-dot.n3{background:#ff7fa0}
+.cell.goal img{width:84%;height:auto;pointer-events:none}
+.cell.rock{background:none}
+.cell.rock img{width:92%;height:auto;pointer-events:none;animation:pop .3s var(--ease)}
+.cell.rock.late img{opacity:.55;animation:none}
+.sky.bump{animation:bump .35s var(--ease)}
+@keyframes bump{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* ---------- Mystery Shake: two cups seen from above ---------- */
+.cups{display:flex;gap:28px;justify-content:center}
+.cupf{display:grid;justify-items:center;gap:10px}
+.cup{--c:#fffaf0;position:relative;width:min(120px,34vw);height:min(120px,34vw);border-radius:50%;border:10px solid #fff;background:var(--c);box-shadow:0 0 0 3px var(--ink);transition:background-color .35s var(--ease)}
+.cup::after{content:"";position:absolute;left:58%;top:-20%;width:11px;height:64%;border-radius:6px;background:var(--pale);border:2.5px solid var(--ink);transform:rotate(26deg);transform-origin:50% 100%}
+.cup-t{font-size:16px;font-weight:600}
+.mixes{display:flex;gap:10px;justify-content:center;padding:0;margin:0;list-style:none}
+.mixes li{display:grid;justify-items:center;gap:4px;width:38px}
+.mix-dot{width:32px;height:32px;border-radius:50%;background:var(--surface)}
+.mixes li.on .mix-dot{box-shadow:0 0 0 2px var(--ink)}
+.mix-p{font-size:14px;font-weight:600;min-height:17px}
+.syrups{display:grid;gap:8px;width:100%;max-width:340px}
+.syrup{display:grid;grid-template-columns:22px 1fr 46px 34px 46px;align-items:center;gap:8px}
+.sy-dot{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--ink)}
+.sy-name{font-weight:600}
+.sy-n{text-align:center;font:800 24px/1 var(--font)}
+.step{width:46px;height:46px;border-radius:50%;border:0;padding:0;background:var(--pale);color:var(--ink);-webkit-text-fill-color:currentColor;font:700 26px/1 var(--font);cursor:pointer;opacity:1;-webkit-tap-highlight-color:transparent}
+.step:active{transform:scale(.92)}
+.step:disabled{opacity:.35;cursor:default}
+
 /* ---------- when the game is over ---------- */
 .end{width:100%;max-width:460px;background:var(--pale);border-radius:26px;padding:24px 22px;display:grid;gap:12px;justify-items:start}
 .end h2{font-size:28px;line-height:1.1}
@@ -149,7 +230,7 @@
 .passport{margin-top:64px}
 .passport h2{font-size:28px}
 .passport p{margin-top:8px;font-size:17px;line-height:1.4;max-width:42ch}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px;max-width:440px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:20px;max-width:440px;padding:0;list-style:none}
 .week li{display:grid;justify-items:center;gap:8px}
 .wk-d{font-size:14px;font-weight:600}
 .wk-disc{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
@@ -172,6 +253,9 @@
   .pbar .brand img{width:150px}
   .sky{--c:56px}
   .cards{--k:88px;gap:12px}
+  .people{--k:88px;gap:10px}
+  .people.five{--k:74px;gap:8px}
+  .tray{min-height:40px}
 }
 
 /* ---------- a phone held sideways: board on the left, buttons on the right ---------- */
@@ -181,6 +265,8 @@
   .how,.prize{max-width:none}
   .sky{--c:40px;gap:5px;padding:12px}
   .cards{--k:62px;gap:8px}
+  .people{--k:60px;gap:6px}
+  .people.five{--k:48px;gap:5px}
   .melt-art{width:120px;height:136px}
   .m-cone{width:68px;height:68px;margin-left:-34px}
   .m-scoop{width:96px;height:72px;margin-left:-48px;bottom:60px}
@@ -190,6 +276,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after{transition:none}
-  .slot.pop,.row.won .slot,.cell.home,.end.fresh,.card.found img{animation:none}
+  .play,.sweet,.cell,.rocket,.m-scoop,.puddle,.card,.card img,.card::after,.who,.beam,.pan,.cup{transition:none}
+  .slot.pop,.row.won .slot,.cell.home,.end.fresh,.card.found img,.who .took,.gd.heavy,.cell.rock img,.sky.bump{animation:none}
 }

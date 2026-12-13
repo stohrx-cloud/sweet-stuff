@@ -113,7 +113,8 @@
     document.querySelectorAll('[data-phase]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.phase === s.phase)));
     $('pvWeek').setAttribute('aria-pressed', String(s.week.every(w => w.stamped) && s.stamps === 7 && $('pvWeek').dataset.on === '1'));
   }
-  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => SS.server.setPreview({ game: b.dataset.game }).then(mount)));
+  Object.keys(SS.data.games).forEach(id => { const b = U.btn('', SS.data.games[id].name); b.dataset.game = id; $('pvGames').appendChild(b); });
+  document.querySelectorAll('[data-game]').forEach(b => b.addEventListener('click', () => SS.server.setPreview({ game: b.dataset.game }).then(s => { mount(s); scrollTo({ top: 0, behavior: 'auto' }); })));
   document.querySelectorAll('[data-phase]').forEach(b => b.addEventListener('click', () => SS.server.setPreview({ phase: b.dataset.phase }).then(s => { mount(s); if (s.phase === 'won' || s.phase === 'lost') scrollTo({ top: 0, behavior: U.reduce ? 'auto' : 'smooth' }); })));
   $('pvWeek').addEventListener('click', e => { const on = e.currentTarget.dataset.on !== '1'; e.currentTarget.dataset.on = on ? '1' : '0'; SS.server.setPreview({ week: on }).then(mount); });
   $('pvReset').addEventListener('click', () => SS.server.startOver().then(mount));
