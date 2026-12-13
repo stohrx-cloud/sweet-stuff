@@ -116,8 +116,8 @@
 
     twin: {
       tries: D.twin.misses,
-      make: day => { const ids = D.twin.flavours.map(f => f.id); return { cards: shuffle(ids.concat(ids), rng(day + ':twin')) }; },
-      open: p => ({ cards: p.cards.length, flavours: D.twin.flavours }),
+      make: day => { const ids = D.twin.treats.map(f => f.id); return { cards: shuffle(ids.concat(ids), rng(day + ':twin')) }; },
+      open: p => ({ cards: p.cards.length, treats: D.twin.treats }),
       play(p, st, m) {
         const i = m && m.i;
         if (!Number.isInteger(i) || i < 0 || i >= p.cards.length) return { error: 'bad' };
@@ -140,63 +140,7 @@
     }
   };
 
-  // a scoop character with random parts
-  function randomLook(r) {
-    const L = D.looks, one = a => a[Math.floor(r() * a.length)];
-    return { colour: one(L.colour), head: r() < .4 ? 'none' : one(L.head.slice(1)), eyes: r() < .45 ? 'none' : one(L.eyes.slice(1)), stache: r() < .35, sprinkles: r() < .45 };
-  }
-  const lookKey = a => [a.colour, a.head, a.eyes, a.stache, a.sprinkles].join('|');
-
   Object.assign(G, {
-    scale: {
-      tries: D.scale.weighs,
-      make: day => ({ heavy: Math.floor(rng(day + ':scale')() * D.scale.count) }),
-      open: () => ({ count: D.scale.count, perPan: D.scale.perPan }),
-      play(p, st, m) {
-        const n = D.scale.count, good = a => Array.isArray(a) && a.every(i => Number.isInteger(i) && i >= 0 && i < n);
-        let move;
-        if (m && m.pick !== undefined) {
-          if (!Number.isInteger(m.pick) || m.pick < 0 || m.pick >= n) return { error: 'bad' };
-          move = { pick: m.pick, right: m.pick === p.heavy };
-          st.solved = move.right; st.done = true;
-        } else {
-          const l = m && m.l, r = m && m.r;
-          if (st.moves.length >= this.tries) return { error: 'used' };
-          if (!good(l) || !good(r) || !l.length || l.length !== r.length || l.length > D.scale.perPan || new Set(l.concat(r)).size !== l.length * 2) return { error: 'bad' };
-          move = { l: l.slice(), r: r.slice(), tip: l.indexOf(p.heavy) >= 0 ? 'left' : r.indexOf(p.heavy) >= 0 ? 'right' : 'even' };
-        }
-        st.moves.push(move);
-        return { move };
-      },
-      answer: p => p.heavy
-    },
-
-    cherry: {
-      tries: D.cherry.questions,
-      make: day => {
-        const r = rng(day + ':cherry'), people = [], seen = {};
-        while (people.length < D.cherry.count) { const a = randomLook(r); if (!seen[lookKey(a)]) { seen[lookKey(a)] = 1; people.push(a); } }
-        return { people, thief: Math.floor(r() * people.length) };
-      },
-      open: p => ({ people: p.people, asks: D.cherry.asks }),
-      play(p, st, m) {
-        let move;
-        if (m && m.accuse !== undefined) {
-          if (!Number.isInteger(m.accuse) || m.accuse < 0 || m.accuse >= p.people.length) return { error: 'bad' };
-          move = { accuse: m.accuse, right: m.accuse === p.thief };
-          st.solved = move.right; st.done = true;
-        } else {
-          const ask = D.cherry.asks.filter(a => a.id === (m && m.ask))[0];
-          if (!ask) return { error: 'bad' };
-          if (st.moves.length >= this.tries || st.moves.some(o => o.ask === ask.id)) return { error: 'used' };
-          move = { ask: ask.id, yes: SS.fits(p.people[p.thief], ask) };
-        }
-        st.moves.push(move);
-        return { move };
-      },
-      answer: p => p.thief
-    },
-
     alley: {
       tries: D.alley.shields,
       make: day => {
@@ -240,11 +184,21 @@
 
     shake: {
       tries: D.shake.tries,
-      make: day => { const r = rng(day + ':shake'); let p; do { p = D.shake.syrups.map(() => Math.floor(r() * (D.shake.max + 1))); } while (p.reduce((a, b) => a + b, 0) < 2); return { p }; },
-      open: p => ({ syrups: D.shake.syrups, max: D.shake.max, target: SS.mixShake(p.p).hex }),
+      // every recipe that may be the mystery shake: at least 2 pumps, never all the fruit syrups, and clearly its own colour
+      pool() {
+        if (this._pool) return this._pool;
+        const S = D.shake, all = [];
+        (function walk(p) { if (p.length === S.syrups.length) { all.push(p); return; } for (let v = 0; v <= S.max; v++) walk(p.concat(v)); })([]);
+        const rgb = all.map(p => SS.mixShake(p).rgb), far = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) * (v - b[i]), 0));
+        this._pool = all.filter((p, i) => p.reduce((a, b) => a + b, 0) >= 2 && p.some((v, k) => S.syrups[k].fruit && v === 0) && rgb.every((c, j) => j === i || far(rgb[i], c) >= S.clear));
+        return this._pool;
+      },
+      make(day) { const pool = this.pool(); return { p: pool[Math.floor(rng(day + ':shake')() * pool.length)] }; },
+      open: p => ({ syrups: D.shake.syrups, max: D.shake.max, base: SS.mixShake(D.shake.syrups.map(() => 0)).hex, target: SS.mixShake(p.p).hex }),
       play(p, st, m) {
         const q = m && m.p;
-        if (!Array.isArray(q) || q.length !== p.p.length || q.some(v => !Number.isInteger(v) || v < 0 || v > D.shake.max)) return { error: 'bad' };
+        if (!Array.isArray(q) || q.length !== p.p.length || q.some(v => !Number.isInteger(v) || v < 0 || v > D.shake.max) || !q.some(v => v > 0)) return { error: 'bad' };
+        if (st.moves.some(o => o.p.every((v, i) => v === q[i]))) return { error: 'used' };
         const a = SS.mixShake(q), b = SS.mixShake(p.p), exact = q.every((v, i) => v === p.p[i]);
         const far = Math.sqrt(a.rgb.reduce((s, v, i) => s + (v - b.rgb[i]) * (v - b.rgb[i]), 0));
         const move = { p: q.slice(), hex: a.hex, pct: exact ? 100 : Math.max(0, Math.min(99, Math.round(100 - far / 2.2))) };
@@ -254,37 +208,6 @@
         return { move };
       },
       answer: p => p.p
-    },
-
-    odd: {
-      tries: D.odd.tries,
-      make: day => {
-        const r = rng(day + ':odd'), O = D.odd, kinds = [], flavours = shuffle(D.looks.colour, r);
-        // every group has its own flavour, so the groups are easy to tell apart
-        while (kinds.length < O.kinds) { const a = randomLook(r); a.colour = flavours[kinds.length % flavours.length]; kinds.push(a); }
-        // the odd one: a copy of one kind with a single part changed (never the flavour)
-        const odd = Object.assign({}, kinds[Math.floor(r() * kinds.length)]);
-        const key = ['head', 'eyes', 'stache', 'sprinkles'][Math.floor(r() * 4)];
-        if (key === 'stache' || key === 'sprinkles') odd[key] = !odd[key];
-        else { const others = D.looks[key].filter(v => v !== odd[key]); odd[key] = others[Math.floor(r() * others.length)]; }
-        const total = O.size * O.size, crowd = [];
-        for (let i = 0; i < total - 1; i++) crowd.push(kinds[i % kinds.length]);
-        const people = shuffle(crowd.concat([odd]), r);
-        return { people, odd: people.indexOf(odd) };
-      },
-      open: p => ({ size: D.odd.size, people: p.people }),
-      play(p, st, m) {
-        const i = m && m.i;
-        if (!Number.isInteger(i) || i < 0 || i >= p.people.length) return { error: 'bad' };
-        if (st.moves.some(o => o.i === i)) return { error: 'used' };
-        const move = { i, right: i === p.odd };
-        st.moves.push(move);
-        if (!move.right) st.misses = (st.misses || 0) + 1;
-        st.solved = move.right;
-        st.done = st.solved || st.moves.length >= this.tries;
-        return { move };
-      },
-      answer: p => p.odd
     }
   });
 

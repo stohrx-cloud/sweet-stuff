@@ -13,20 +13,18 @@ SS.data = {
   // Made-up numbers so the page looks lived-in. The real ones come from the server.
   sample: { played: 47, solved: 31 },
 
-  // The ten games take turns, one a day, in this order, then start again.
-  rotation: ['code', 'cherry', 'hop', 'scale', 'twin', 'word', 'alley', 'melt', 'shake', 'odd'],
+  // Seven games, one for each day of the week. The list starts on a Thursday
+  // (day 0 is Thursday, 1 January 2026) and then goes round again.
+  rotation: ['shake', 'twin', 'hop', 'melt', 'code', 'alley', 'word'],
 
   games: {
     code:   { name: 'Candy Code', icon: 'candy' },
     word:   { name: 'Sweet Word', icon: 'lollipop' },
     hop:    { name: 'Explorer Hop', icon: 'rocket' },
     melt:   { name: 'Meltdown', icon: 'softserve' },
-    twin:   { name: 'Twin Scoops', icon: 'sundae' },
-    scale:  { name: 'The Heavy Gumdrop', icon: 'gumdropOrange' },
-    cherry: { name: 'Who Took the Cherry?', icon: 'cherry' },
+    twin:   { name: 'Twin Treats', icon: 'donutPink' },
     alley:  { name: 'Asteroid Alley', icon: 'planet' },
-    shake:  { name: 'Mystery Shake', icon: 'shake' },
-    odd:    { name: 'Odd Scoop Out', icon: 'cone' }
+    shake:  { name: 'Mystery Shake', icon: 'shake' }
   },
 
   // Candy Code: 10 sweets, a secret row of 5 where a sweet can repeat, 6 tries. img = a drawing in assets/d.
@@ -75,75 +73,45 @@ SS.data = {
     ]
   },
 
-  // Twin Scoops: the 8 flavours on the site as characters (assets/d/s-<id>.webp), two of each, 10 misses.
+  // Twin Treats: 8 of the shop's candy drawings (assets/d/<id>.webp), two of each, 10 misses.
   twin: {
     misses: 10,
-    flavours: [
-      { id: 'moose', name: 'Moose Tracks' },
-      { id: 'cpbw', name: 'Chocolate Peanut Butter Waffle' },
-      { id: 'cnc', name: 'Cookies & Cream' },
-      { id: 'mint', name: 'Mint Chip' },
-      { id: 'straw', name: 'Strawberry' },
-      { id: 'pist', name: 'Pistachio Almond' },
-      { id: 'dbc', name: 'Death by Chocolate' },
-      { id: 'van', name: 'Vanilla' }
-    ]
-  },
-
-  // The Heavy Gumdrop: 9 gumdrops, one heavier, 3 goes on the scale, then one pick.
-  scale: { count: 9, weighs: 3, perPan: 4 },
-
-  // Scoop characters are stacked from these parts (assets/d/l-*.webp).
-  looks: { colour: ['straw', 'mint', 'choc', 'van'], head: ['none', 'top', 'party', 'bow'], eyes: ['none', 'glasses', 'shades'] },
-  colourNames: { straw: 'pink', mint: 'green', choc: 'brown', van: 'cream' },
-
-  // Who Took the Cherry?: 16 scoops, 5 questions, one accusation.
-  // A question is true when the thief's part equals `is`, or (with `not`) is anything but that.
-  cherry: {
-    count: 16, questions: 5,
-    asks: [
-      { id: 'pink', text: 'pink?', key: 'colour', is: 'straw' },
-      { id: 'green', text: 'green?', key: 'colour', is: 'mint' },
-      { id: 'brown', text: 'brown?', key: 'colour', is: 'choc' },
-      { id: 'cream', text: 'cream?', key: 'colour', is: 'van' },
-      { id: 'head', text: 'wearing something on its head?', key: 'head', not: 'none' },
-      { id: 'top', text: 'in a top hat?', key: 'head', is: 'top' },
-      { id: 'party', text: 'in a party hat?', key: 'head', is: 'party' },
-      { id: 'bow', text: 'wearing a bow?', key: 'head', is: 'bow' },
-      { id: 'glasses', text: 'wearing round glasses?', key: 'eyes', is: 'glasses' },
-      { id: 'shades', text: 'wearing sunglasses?', key: 'eyes', is: 'shades' },
-      { id: 'stache', text: 'wearing a moustache?', key: 'stache', is: true },
-      { id: 'sprinkles', text: 'covered in sprinkles?', key: 'sprinkles', is: true }
+    treats: [
+      { id: 'bearGreen', name: 'gummy bear' },
+      { id: 'lollipop', name: 'lollipop' },
+      { id: 'cone', name: 'ice cream cone' },
+      { id: 'popsicle', name: 'popsicle' },
+      { id: 'donutPink', name: 'donut' },
+      { id: 'cookie', name: 'cookie' },
+      { id: 'cherry', name: 'cherry' },
+      { id: 'cotton', name: 'cotton candy' }
     ]
   },
 
   // Asteroid Alley: a 6 by 6 field, 8 cookie asteroids, 3 shields.
   alley: { w: 6, h: 6, rocks: 8, shields: 3 },
 
-  // Mystery Shake: 0 to 3 pumps of each syrup, 6 tries.
+  // Mystery Shake: 0 to 3 pumps of each of 4 syrups, 6 mixes. You only see a mix after you make it.
+  // The mystery shake never has all three fruit syrups (that makes mud), and it always
+  // looks different from every other recipe by at least `clear` (a distance between colours).
   shake: {
-    max: 3, tries: 6,
+    max: 3, tries: 6, clear: 9,
     base: [255, 250, 240], baseWeight: 2,
-    brown: [150, 88, 54], brownWeight: 2.5, // one pump of each of the three makes this much chocolate
     syrups: [
-      { id: 'straw', name: 'Strawberry', rgb: [255, 70, 140] },
-      { id: 'blue', name: 'Blueberry', rgb: [40, 170, 255] },
-      { id: 'banana', name: 'Banana', rgb: [255, 225, 50] }
+      { id: 'straw', name: 'Strawberry', rgb: [255, 70, 140], fruit: true },
+      { id: 'blue', name: 'Blueberry', rgb: [40, 170, 255], fruit: true },
+      { id: 'banana', name: 'Banana', rgb: [255, 225, 50], fruit: true },
+      { id: 'choc', name: 'Chocolate', rgb: [128, 74, 44] }
     ]
-  },
-
-  // Odd Scoop Out: 25 scoops in 4 look-alike groups, one of them slightly wrong, 3 taps.
-  odd: { size: 5, kinds: 4, tries: 3 }
+  }
 };
 
 // How syrups blend into a shake colour. The page uses it to show your shake; the server uses it to judge.
 SS.mixShake = function (p) {
-  const S = SS.data.shake, k = Math.min.apply(null, p), rgb = [0, 1, 2].map(c => {
-    let sum = S.baseWeight * Math.log(S.base[c]) + S.brownWeight * k * Math.log(S.brown[c]), w = S.baseWeight + S.brownWeight * k;
-    S.syrups.forEach((s, i) => { sum += (p[i] - k) * Math.log(s.rgb[c]); w += p[i] - k; });
+  const S = SS.data.shake, rgb = [0, 1, 2].map(c => {
+    let sum = S.baseWeight * Math.log(S.base[c]), w = S.baseWeight;
+    S.syrups.forEach((s, i) => { sum += p[i] * Math.log(s.rgb[c]); w += p[i]; });
     return Math.round(Math.exp(sum / w));
   });
   return { rgb, hex: '#' + rgb.map(v => ('0' + v.toString(16)).slice(-2)).join('') };
 };
-// Does a scoop character fit a question?
-SS.fits = function (who, ask) { return ask.not !== undefined ? who[ask.key] !== ask.not : who[ask.key] === ask.is; };

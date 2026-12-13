@@ -1,18 +1,18 @@
-/* Twin Scoops: find the two of each flavour hiding under the lids. */
+/* Twin Treats: find the two of each treat hiding under the lids. */
 (function () {
   const SS = window.SS, U = SS.ui;
 
   SS.games.twin = {
-    how: s => 'Every scoop has a twin hiding under the lids. Lift two at a time to find them. ' + s.tries + ' misses and the game is over.',
+    how: s => 'Every treat has a twin hiding under the lids. Lift two at a time to find them. ' + s.tries + ' misses and the game is over.',
     winLine: s => s.state.misses === 0 ? 'All 8 pairs without a miss!' : 'All 8 pairs with ' + s.state.misses + (s.state.misses === 1 ? ' miss.' : ' misses.'),
     failLine: 'Out of misses.',
     answerLabel: null, // the lids all lift
-    share: s => { const found = s.state.moves.filter(m => m.pair === 'match').length; return 'Twin Scoops ' + found + '/8 pairs\n' + '🍨'.repeat(found) + (s.state.misses ? ' ' + s.state.misses + (s.state.misses === 1 ? ' miss' : ' misses') : ''); },
+    share: s => { const found = s.state.moves.filter(m => m.pair === 'match').length; return 'Twin Treats ' + found + '/8 pairs\n' + '🍬'.repeat(found) + (s.state.misses ? ' ' + s.state.misses + (s.state.misses === 1 ? ' miss' : ' misses') : ''); },
     answer() {},
 
     mount(ctx) {
       const total = ctx.open.cards, names = {}, cards = [], max = ctx.tries;
-      ctx.open.flavours.forEach(f => { names[f.id] = f.name; });
+      ctx.open.treats.forEach(f => { names[f.id] = f.name; });
       let misses = ctx.state.misses || 0, busy = false, over = ctx.state.done;
 
       const box = U.el('div', 'cards');
@@ -28,7 +28,7 @@
 
       function show(i, face, cls) {
         const b = cards[i];
-        if (!b.firstChild) b.appendChild(U.pic('assets/d/s-' + face + '.webp', 400, 400));
+        if (!b.firstChild) b.appendChild(U.doodle(face));
         b.offsetWidth; // so the picture fades in from the lid
         b.classList.add('up'); if (cls) b.classList.add(cls);
         b.setAttribute('aria-label', 'Lid ' + (i + 1) + ': ' + names[face]);
@@ -43,7 +43,7 @@
           if (res.error) { busy = false; return; }
           const m = res.move;
           show(i, m.face);
-          if (m.pair === 'match') { cards[i].classList.add('found'); cards[m.j].classList.add('found'); ctx.say('A pair of ' + names[m.face] + '!'); }
+          if (m.pair === 'match') { cards[i].classList.add('found'); cards[m.j].classList.add('found'); ctx.say('Two of a kind: ' + names[m.face] + '!'); }
           else if (m.pair === 'miss') { misses++; meter.set(max - misses); ctx.say(names[m.face] + '. Not a pair. ' + (max - misses) + ' misses left.'); await U.pause(950); if (!res.done) { hide(i); hide(m.j); } }
           else ctx.say(names[m.face] + '.');
           over = res.done; busy = false; lock();

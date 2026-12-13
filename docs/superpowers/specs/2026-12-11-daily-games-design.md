@@ -13,22 +13,22 @@ implementation plan, have not been rewritten yet; rewrite both before any server
   `play/`. `play/data.js` is the preset "database" and `play/server.js` stands in for the server
   (it checks moves in the browser, so the answers are in the page: not for real prizes). The page
   only calls `SS.server.today()` and `SS.server.move()`, which is the seam the real server takes.
-- **Ten games**, and the line-up changed. Mystery Scoop and Guess the Jar are out.
-  The first five: Candy Code (a row of 5 from 10 sweets, repeats allowed), Sweet Word
+- **Seven games, one for each day of the week**, and the line-up changed. Mystery Scoop and
+  Guess the Jar are out. Candy Code (a row of 5 from 10 sweets, repeats allowed), Sweet Word
   (5-letter word), Explorer Hop (6 by 6 map, 5 hops), Meltdown (spell the treat, with a clue,
-  8 misses), Twin Scoops (8 pairs of scoop characters with faces and props, 10 misses).
-  Five more, added after the owner asked for more creative ones: The Heavy Gumdrop (9 gumdrops,
-  one heavier, 3 goes on a scale, one pick), Who Took the Cherry? (16 scoop characters, 5 yes/no
-  questions, one accusation), Asteroid Alley (fly a 6 by 6 map; numbers count the hidden
-  asteroids touching a spot; 3 shields), Mystery Shake (match a colour with 0 to 3 pumps of
-  three syrups, 6 mixes), Odd Scoop Out (25 scoops in four flavour groups, one differs, 3 taps).
-- **Rotation, not a weekday schedule** (STOHRX's call, not yet confirmed by the owner): the ten
-  games take turns by day number, in the order of `rotation` in `play/data.js`, so each comes
-  round every ten days.
-- **Two of the new games are weaker against cheating, by nature.** Mystery Shake has to show the
-  target colour, and Odd Scoop Out has to show every scoop, so the answer can be worked out from
-  what the page is sent even when a server checks the moves. Fine for a scoop of ice cream;
-  drop them from the rotation if prizes ever grow.
+  8 misses), Twin Treats (8 pairs of the shop's candy drawings, 10 misses), Asteroid Alley (fly
+  a 6 by 6 map; numbers count the hidden asteroids touching a spot; 3 shields), Mystery Shake
+  (match a colour with 0 to 3 pumps of four syrups, 6 mixes; a recipe's colour shows only after
+  it is mixed).
+  Week: MON Candy Code, TUE Asteroid Alley, WED Sweet Word, THU Mystery Shake, FRI Twin Treats,
+  SAT Explorer Hop, SUN Meltdown (the order of `rotation` in `play/data.js`).
+- **Tried and dropped after the owner played them (2026-12-12):** The Heavy Gumdrop (scale
+  puzzle: too hard for too little payoff), Who Took the Cherry? (yes/no questions: not fun), Odd
+  Scoop Out (spot the different one: thin), and the drawn scoop characters with faces and props
+  (the owner did not like the style). Their code is in commit 6e9ee86 if ever wanted.
+- **Mystery Shake is weaker against cheating, by nature.** It has to show the target colour, so
+  the recipe can be worked out from what the page is sent even when a server checks the moves.
+  Fine for a scoop of ice cream; drop it from the rotation if prizes ever grow.
 - **Prize:** one scoop of ice cream. **Default per day: 1**, until the owner sets it (from the
   dashboard later; not being built yet).
 - **Draw: 3:00 pm every day.** Solving after 3:00 pm earns the stamp only.
